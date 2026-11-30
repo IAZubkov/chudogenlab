@@ -22,7 +22,7 @@
     }
 
     body::before {
-        background-image: url("../images/background-tablet.png");
+        background-image: url("../images/background-tablet.webp");
         background-position: top center;
         background-size: cover;
     }
@@ -203,7 +203,7 @@
     }
 
     body::before {
-        background-image: url("../images/background-iphone.png");
+        background-image: url("../images/background-iphone.webp");
         background-position: center top;
         background-size: cover;
     }
@@ -310,7 +310,7 @@
     }
 
     body::before {
-        background-image: url("../images/background-phone.png");
+        background-image: url("../images/background-phone.webp");
         background-position: center top;
         background-size: cover;
     }
