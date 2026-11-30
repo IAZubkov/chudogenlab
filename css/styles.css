@@ -1,0 +1,480 @@
+@font-face {
+    font-family: 'Nunito';
+    src: url("../fonts/Nunito-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Nunito';
+    src: url("../fonts/Nunito-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Nunito';
+    src: url("../fonts/Nunito-Black.ttf") format("truetype");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url("../fonts/Montserrat-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url("../fonts/Montserrat-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url("../fonts/Montserrat-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url("../fonts/Montserrat-ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url("../fonts/Montserrat-Black.ttf") format("truetype");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --font-main: 'Montserrat', sans-serif;
+
+    /* Общий фон под hero (тёмное небо / город) */
+    --color-page-bg: #0a1424;
+
+    --color-text: #ffffff;
+    --color-text-muted: rgba(255, 255, 255, 0.9);
+
+    /* Акценты из макета */
+    --color-title-yellow: #f5de3a;
+    --color-lab-green: #c8f060;
+    --color-button-blue: #2b63ff;
+    --color-support-bg: #f2ede4;
+    --color-support-text: #1c1c1c;
+    --color-support-purple: #7b5cff;
+
+    /* Боковые отступы страницы (макет 1440) */
+    --page-gutter: 60px;
+    --layout-content: 1320px;
+    --header-height: 106px;
+    --title-offset: 103px;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    position: relative;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: var(--font-main);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.45;
+    color: var(--color-text);
+    background-color: var(--color-page-bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-color: var(--color-page-bg);
+    background-image: url("../images/background.png");
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: cover;
+}
+
+.header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 28px var(--page-gutter);
+}
+
+.page-wrap {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+}
+
+.header__logo {
+    flex-shrink: 0;
+    display: block;
+    line-height: 0;
+    text-decoration: none;
+}
+
+.header__logo img {
+    display: block;
+    width: auto;
+    height: 32px;
+    max-width: min(263px, 40vw);
+    object-fit: contain;
+}
+
+.header__cluster {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 16px 20px;
+    margin-left: auto;
+}
+
+.header__menu {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.header__link,
+.header__contact-link,
+.header__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border: 2px solid #1a1a1a;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+
+.header__link:hover,
+.header__contact-link:hover,
+.header__cta:hover {
+    opacity: 0.65;
+}
+
+.header__social {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-left: 14px;
+}
+
+.header__social-link {
+    display: flex;
+    line-height: 0;
+}
+
+.header__social-link img,
+.header__social-link[aria-label="Instagram"] img,
+.header__social-link[aria-label="YouTube"] img {
+    display: block;
+    width: auto;
+    height: 36px;
+    max-height: 36px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.header__social-link:hover img {
+    transform: scale(1.15);
+}
+
+.main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.hero {
+    position: relative;
+    flex: 1;
+    min-height: 100vh;
+    padding: calc(var(--header-height) + var(--title-offset)) var(--page-gutter) 56px;
+}
+
+.hero__inner {
+    position: relative;
+    min-height: calc(100vh - var(--header-height) - var(--title-offset));
+}
+
+.hero__content {
+    position: relative;
+    z-index: 5;
+    width: 483px;
+    max-width: 100%;
+}
+
+.hero__cast {
+    position: absolute;
+    inset: 0 calc(-1 * var(--page-gutter));
+    z-index: 3;
+    pointer-events: none;
+}
+
+.hero__character {
+    position: absolute;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom center;
+}
+
+.hero__character--chudogen {
+    left: 31%;
+    bottom: 12%;
+    width: min(20vw, 410px);
+    height: auto;
+    z-index: 2;
+}
+
+.hero__character--group {
+    left: 49%;
+    bottom: 13%;
+    width: min(24vw, 480px);
+    height: auto;
+    z-index: 1;
+}
+
+@media (max-width: 1100px) {
+    .hero__character--chudogen {
+        left: 16%;
+        width: 34vw;
+        bottom: 10%;
+    }
+
+    .hero__character--group {
+        left: 43%;
+        width: 47vw;
+        bottom: 10%;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero__inner {
+        min-height: auto;
+        padding-bottom: 24px;
+    }
+
+    .hero__cast {
+        position: relative;
+        height: 360px;
+        margin-top: 24px;
+    }
+
+    .hero__character--chudogen {
+        left: calc(10% + 80px);
+        height: 340px;
+    }
+
+    .hero__character--group {
+        left: calc(42% - 200px);
+        height: 310px;
+    }
+}
+
+/* Двойной слой: нижний — только обводка (как Outside stroke в Figma), верхний — заливка */
+.hero__text-stack {
+    position: relative;
+    display: block;
+}
+
+.hero__text-stroke,
+.hero__text-fill {
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    line-height: inherit;
+}
+
+.hero__text-stroke {
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: transparent;
+    -webkit-text-stroke-color: #151012;
+    pointer-events: none;
+    user-select: none;
+}
+
+.hero__text-fill {
+    position: relative;
+    display: block;
+}
+
+.hero__title {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0 0 18px;
+    width: min(483px, 100%);
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(52px, 7.85vw, 113px);
+    font-weight: 900;
+    line-height: 0.982;
+    letter-spacing: -0.027em;
+    text-transform: uppercase;
+}
+
+.hero__title .hero__text-stroke {
+    -webkit-text-stroke-width: 4px;
+    -webkit-text-stroke-color: #151012;
+}
+
+.hero__title .hero__text-fill {
+    color: #ffe500;
+}
+
+.hero__subtitle {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0 0 32px;
+    width: min(483px, 100%);
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(22px, 2.6vw, 36px);
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+}
+
+.hero__subtitle .hero__text-stroke {
+    -webkit-text-stroke-width: 4px;
+    -webkit-text-stroke-color: #151012;
+}
+
+.hero__subtitle .hero__text-fill {
+    color: #ffffff;
+}
+
+@media (min-width: 1280px) {
+    .hero__title {
+        font-size: 113px;
+        line-height: 111px;
+        letter-spacing: -3.1px;
+    }
+
+    .hero__subtitle {
+        font-size: 36px;
+        line-height: 35px;
+        letter-spacing: -1px;
+    }
+}
+.hero__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.hero__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px 14px 22px;
+    border-radius: 999px;
+    background-color: var(--color-button-blue);
+    color: var(--color-text);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(43, 99, 255, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero__button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(43, 99, 255, 0.55);
+}
+
+.hero__button-icon {
+    flex-shrink: 0;
+    color: #ffffff;
+}
+
+.hero__support {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 26px;
+    border: 2px solid var(--color-support-purple);
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: var(--color-support-purple);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+
+.hero__support:hover {
+    opacity: 0.7;
+}
+
+.footer {
+    position: absolute;
+    right: 0;
+    bottom: 42px;
+    left: 0;
+    z-index: 10;
+    padding: 0 var(--page-gutter);
+    background: transparent;
+}
+
+.footer__copy {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    color: #151012;
+}

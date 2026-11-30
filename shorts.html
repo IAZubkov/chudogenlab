@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7953B5">
+    <title>Chudogen Shorts | Chudogen Lab</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/adaptive.css">
+    <link rel="stylesheet" href="css/shorts.css">
+    <script src="scripts/shorts.js" defer></script>
+</head>
+<body class="shorts-page">
+    <header class="header">
+        <div class="header__inner page-wrap">
+            <a href="chudogen.html" class="header__logo">
+                <img src="images/logo.png" alt="Chudogen Lab" width="263" height="28">
+            </a>
+            <input type="checkbox" id="menu-toggle" class="header__toggle" hidden>
+            <label for="menu-toggle" class="header__burger" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </label>
+            <div class="header__cluster">
+                <nav class="header__nav" aria-label="Main navigation">
+                    <ul class="header__menu">
+                        <li><a href="shorts.html" class="header__link" aria-current="page">Shorts</a></li>
+                        <li><a href="cast.html" class="header__link">Cast</a></li>
+                        <li><a href="about.html" class="header__link">About</a></li>
+                        <li><a href="shop.html" class="header__link">Shop</a></li>
+                    </ul>
+                </nav>
+                <a href="work-with-us.html" class="header__cta">Work with us</a>
+                <a href="contact.html" class="header__contact-link">Contact</a>
+            </div>
+            <div class="header__social">
+                <a href="https://www.instagram.com/" class="header__social-link" aria-label="Instagram"><img src="images/Instagram.png" alt="" width="36" height="36"></a>
+                <a href="https://www.youtube.com/" class="header__social-link" aria-label="YouTube"><img src="images/YouTube.png" alt="" width="52" height="36"></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="shorts-main">
+        <section class="shorts-intro" aria-labelledby="shorts-title">
+            <p class="shorts-eyebrow">A little chaos goes a long way</p>
+            <h1 id="shorts-title">Chudogen <span>Shorts</span></h1>
+            <p class="shorts-subtitle">Small adventures. Big chaos.</p>
+            <div class="shorts-filters" role="group" aria-label="Filter shorts">
+                <button class="shorts-filter is-active" type="button" data-filter="all" aria-pressed="true">All Shorts</button>
+                <button class="shorts-filter" type="button" data-filter="latest" aria-pressed="false">Latest</button>
+                <button class="shorts-filter" type="button" data-filter="popular" aria-pressed="false">Popular</button>
+            </div>
+        </section>
+
+        <section class="shorts-catalog" aria-label="Short films">
+            <div class="shorts-grid" id="shorts-grid" aria-live="polite"></div>
+            <p class="shorts-empty" id="shorts-empty" hidden>No shorts in this collection yet.</p>
+            <button class="shorts-load-more" id="load-more" type="button">Load more <span aria-hidden="true">↓</span></button>
+        </section>
+    </main>
+
+    <footer class="shorts-footer"><p>© ChudogenLab 2026</p></footer>
+
+    <dialog class="shorts-dialog" id="shorts-dialog" aria-label="Short video player">
+        <button class="shorts-dialog-close" type="button" aria-label="Close video">×</button>
+        <video class="shorts-player" controls playsinline></video>
+    </dialog>
+</body>
+</html>

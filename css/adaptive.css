@@ -1,0 +1,482 @@
+/* Планшет, iPhone, обычный телефон — фреймы из Figma Homepage-5 */
+
+.header__burger {
+    display: none;
+}
+
+/* ========== Планшет (iPad ~834px) ========== */
+@media (max-width: 1024px) {
+    :root {
+        --page-gutter: 32px;
+        --header-height: 72px;
+        --title-offset: 40px;
+    }
+
+    html,
+    body {
+        height: auto;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    body::before {
+        background-image: url("../images/background-tablet.png");
+        background-position: top center;
+        background-size: cover;
+    }
+
+    .header {
+        padding: 16px var(--page-gutter);
+    }
+
+    .header__inner {
+        position: relative;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+        gap: 0;
+    }
+
+    .header__logo {
+        margin-right: 0;
+        order: 1;
+    }
+
+    .header__social {
+        display: flex;
+        margin-left: auto;
+        margin-right: 12px;
+        order: 2;
+        gap: 10px;
+    }
+
+    .header__social-link img,
+    .header__social-link[aria-label="Instagram"] img,
+    .header__social-link[aria-label="YouTube"] img {
+        height: 28px;
+        max-height: 28px;
+        width: auto;
+    }
+
+    .header__toggle {
+        position: absolute;
+        width: 0;
+        height: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .header__logo img {
+        height: 26px;
+        max-width: 180px;
+    }
+
+    .header__burger {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        margin-left: 0;
+        padding: 8px 6px;
+        border-radius: 8px;
+        background: #ffffff;
+        border: 2px solid #1a1a1a;
+        cursor: pointer;
+        z-index: 120;
+        flex-shrink: 0;
+        order: 3;
+    }
+
+    .header__burger span {
+        display: block;
+        height: 3px;
+        width: 100%;
+        background: #1a1a1a;
+        border-radius: 2px;
+    }
+
+    .header__cluster {
+        display: none;
+        position: absolute;
+        top: calc(100% - 8px);
+        right: 0;
+        left: 0;
+        order: 4;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 16px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+        z-index: 110;
+    }
+
+    .header__toggle:checked ~ .header__cluster {
+        display: flex;
+    }
+
+    .header__menu {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .header__link,
+    .header__contact-link,
+    .header__cta {
+        width: 100%;
+        justify-content: center;
+        font-size: 16px;
+        padding: 10px 18px;
+    }
+
+    .hero {
+        min-height: 100vh;
+        padding: calc(var(--header-height) + var(--title-offset)) var(--page-gutter) 80px;
+    }
+
+    .hero__inner {
+        min-height: calc(100vh - var(--header-height) - var(--title-offset) - 80px);
+    }
+
+    .hero__cast { inset: 0 calc(-1 * var(--page-gutter)); }
+
+    .hero__content {
+        width: min(420px, 100%);
+    }
+
+    .hero__title {
+        font-size: 72px;
+        line-height: 0.9;
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    .hero__title .hero__text-stroke {
+        -webkit-text-stroke-width: 3px;
+    }
+
+    .hero__subtitle {
+        font-size: 26px;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .hero__subtitle .hero__text-stroke {
+        -webkit-text-stroke-width: 3px;
+    }
+
+    .hero__character--chudogen {
+        left: 18%;
+        bottom: 8%;
+        width: 33vw;
+        height: auto;
+        z-index: 2;
+    }
+
+    .hero__character--group {
+        left: 45%;
+        bottom: 8%;
+        width: 45vw;
+        height: auto;
+        z-index: 1;
+    }
+
+    .footer {
+        bottom: 24px;
+    }
+}
+
+/* ========== iPhone (~390px) ========== */
+@media (max-width: 430px) {
+    :root {
+        --page-gutter: 20px;
+        --header-height: 64px;
+        --title-offset: 24px;
+    }
+
+    body::before {
+        background-image: url("../images/background-iphone.png");
+        background-position: center top;
+        background-size: cover;
+    }
+
+    .header {
+        padding: 12px var(--page-gutter);
+    }
+
+    .header__logo img {
+        height: 22px;
+        max-width: 150px;
+    }
+
+    .hero {
+        padding: calc(var(--header-height) + var(--title-offset)) var(--page-gutter) 72px;
+    }
+
+    .hero__inner {
+        min-height: calc(100vh - 140px);
+    }
+
+    .hero__content {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero__title {
+        font-size: 44px;
+        line-height: 0.88;
+        letter-spacing: -0.03em;
+        margin-bottom: 10px;
+        align-items: center;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .hero__title .hero__text-stroke {
+        -webkit-text-stroke-width: 2.5px;
+    }
+
+    .hero__subtitle {
+        font-size: 20px;
+        line-height: 0.95;
+        margin-bottom: 16px;
+        align-items: center;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .hero__subtitle .hero__text-stroke {
+        -webkit-text-stroke-width: 2.5px;
+    }
+
+    .hero__actions {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: min(100%, 350px);
+        margin: 0 auto;
+    }
+
+    .hero__button,
+    .hero__support {
+        flex: 1;
+        justify-content: center;
+        font-size: 12px;
+        padding: 9px 10px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .hero__character--chudogen {
+        left: 4%;
+        bottom: 10%;
+        width: 46vw;
+        height: auto;
+        z-index: 2;
+    }
+
+    .hero__character--group {
+        left: 53%;
+        bottom: 11%;
+        width: 41vw;
+        height: auto;
+        z-index: 1;
+    }
+
+    .footer {
+        bottom: 12px;
+    }
+
+    .footer__copy {
+        font-size: 11px;
+    }
+}
+
+/* ========== Обычный телефон (~320px) ========== */
+@media (max-width: 360px) {
+    :root {
+        --page-gutter: 16px;
+        --header-height: 56px;
+        --title-offset: 16px;
+    }
+
+    body::before {
+        background-image: url("../images/background-phone.png");
+        background-position: center top;
+        background-size: cover;
+    }
+
+    .header__logo img {
+        height: 18px;
+        max-width: 130px;
+    }
+
+    .hero__title {
+        font-size: 38px;
+        align-items: center;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .hero__title .hero__text-stroke {
+        -webkit-text-stroke-width: 2px;
+    }
+
+    .hero__subtitle {
+        font-size: 16px;
+        margin-bottom: 12px;
+        align-items: center;
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .hero__subtitle .hero__text-stroke {
+        -webkit-text-stroke-width: 2px;
+    }
+
+    .hero__button,
+    .hero__support {
+        font-size: 12px;
+        padding: 8px 7px;
+    }
+
+    .hero__character--chudogen {
+        left: 3%;
+        bottom: 9%;
+        width: 45vw;
+        height: auto;
+        z-index: 2;
+    }
+
+    .hero__character--group {
+        left: 53%;
+        bottom: 10%;
+        width: 42vw;
+        height: auto;
+        z-index: 1;
+    }
+
+    .footer {
+        bottom: 8px;
+    }
+}
+
+@media (min-width: 375px) and (max-width: 440px) {
+    .hero {
+        min-height: 100svh;
+        padding-bottom: 48px;
+    }
+
+    .hero__inner {
+        min-height: calc(100svh - 140px);
+    }
+
+    .hero__content {
+        width: 100%;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .hero__title {
+        width: 100%;
+        align-items: center;
+        margin: 0 auto 8px;
+        font-size: clamp(36px, 10vw, 42px);
+        line-height: 0.88;
+        letter-spacing: -0.035em;
+    }
+
+    .hero__subtitle {
+        width: 100%;
+        align-items: center;
+        margin: 0 auto 12px;
+        font-size: clamp(16px, 4.5vw, 19px);
+        line-height: 0.95;
+    }
+
+    .hero__actions {
+        width: min(100%, 340px);
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin: 0 auto;
+    }
+
+    .hero__button,
+    .hero__support {
+        flex: 0 1 auto;
+        min-width: 0;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px clamp(7px, 2vw, 10px);
+        font-size: clamp(10px, 2.8vw, 12px);
+        white-space: nowrap;
+    }
+
+    .hero__button-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .hero__cast {
+        inset: 0 calc(-1 * var(--page-gutter));
+    }
+
+    .hero__character--chudogen {
+        left: 5%;
+        bottom: clamp(12px, 3.5vh, 30px);
+        width: clamp(148px, 43vw, 184px);
+        height: auto;
+        z-index: 2;
+    }
+
+    .hero__character--group {
+        left: 53%;
+        bottom: clamp(22px, 5vh, 42px);
+        width: clamp(142px, 40vw, 172px);
+        height: auto;
+        z-index: 1;
+    }
+
+    .footer {
+        bottom: max(6px, env(safe-area-inset-bottom));
+        padding-right: var(--page-gutter);
+        padding-left: var(--page-gutter);
+    }
+
+    .footer__copy {
+        font-size: 10px;
+        line-height: 1.2;
+    }
+}
+
+@media (width: 375px), (width: 440px) {
+    .footer {
+        position: fixed;
+        right: 0;
+        bottom: 18px;
+        left: 0;
+        z-index: 130;
+        width: 100%;
+        padding-right: 0;
+        padding-left: 0;
+        text-align: center;
+        pointer-events: none;
+    }
+
+    .footer__copy {
+        margin: 0 auto;
+        text-align: center;
+    }
+}
+
