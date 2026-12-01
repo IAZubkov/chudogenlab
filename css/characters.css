@@ -1,0 +1,261 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8f6fc;
+    color: #231b30;
+}
+
+.characters-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 5%;
+    background: #ffffff;
+    border-bottom: 1px solid #eee8f5;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #231b30;
+    text-decoration: none;
+}
+
+.brand img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.back-link {
+    color: #7935d3;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.characters-container {
+    max-width: 1440px;
+    margin: auto;
+    padding: 0 32px 60px;
+}
+
+.characters-intro {
+    text-align: center;
+    padding: 65px 15px 40px;
+}
+
+.characters-intro span {
+    color: #7935d3;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.characters-intro h1 {
+    font-size: clamp(32px, 5vw, 60px);
+    margin: 15px 0;
+}
+
+.characters-intro p {
+    color: #777080;
+    line-height: 1.6;
+}
+
+.characters-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.character-card {
+    display: block;
+    width: 100%;
+    padding: 0 0 20px;
+    border: 1px solid #ebe5f2;
+    border-radius: 22px;
+    overflow: hidden;
+    background: white;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+    box-shadow: 0 6px 24px #38205b0a;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.character-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 35px #7935d326;
+}
+
+.character-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    background: #eee9f4;
+}
+
+.character-card h2 {
+    font-size: 20px;
+    margin: 18px 16px 8px;
+}
+
+.character-card span {
+    margin: 0 16px;
+    color: #7935d3;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+dialog {
+    border: none;
+    border-radius: 24px;
+    padding: 18px;
+    width: min(480px, 90vw);
+    max-height: 90vh;
+    text-align: center;
+    background: white;
+    color: #231b30;
+}
+
+dialog::backdrop {
+    background: rgba(20, 10, 35, .75);
+    backdrop-filter: blur(6px);
+}
+
+dialog img {
+    width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    border-radius: 14px;
+}
+
+.close-dialog {
+    position: absolute;
+    right: 26px;
+    top: 26px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+footer {
+    padding: 30px 15px;
+    text-align: center;
+    color: #777080;
+    background: white;
+}
+
+@media (max-width: 900px) {
+    .characters-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .characters-container {
+        padding: 0 12px 35px;
+    }
+
+    .characters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .characters-intro {
+        padding: 40px 5px 25px;
+    }
+
+    .character-card {
+        border-radius: 14px;
+    }
+
+    .character-card h2 {
+        font-size: 16px;
+        margin: 12px 10px 6px;
+    }
+
+    .character-card span {
+        font-size: 10px;
+        margin: 0 10px;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+}
+
+/* Logo size */
+.brand img {
+    width: 220px;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+    .brand img {
+        width: 150px;
+        height: auto;
+    }
+}
+
+/* Chudogen Universe Background */
+body {
+    background:
+        radial-gradient(
+            ellipse at 0% 15%,
+            rgba(168, 85, 247, 0.17),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 100% 40%,
+            rgba(190, 230, 70, 0.18),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #f6edff 0%,
+            #ffffff 50%,
+            #eff8db 100%
+        );
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+.characters-header {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.characters-intro h1 {
+    background: linear-gradient(
+        110deg,
+        #29163f,
+        #7935d3,
+        #29163f
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.character-card {
+    border: 1px solid rgba(121, 53, 211, 0.12);
+    box-shadow: 0 8px 30px rgba(80, 30, 140, 0.08);
+}
+
+footer {
+    background: rgba(255, 255, 255, 0.65);
+}

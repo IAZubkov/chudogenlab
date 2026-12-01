@@ -1,3 +1,5 @@
+// Add new entries anywhere in this list. Use YYYY-MM-DD for the publication date.
+// Entries without a date appear last, in their original order.
 const shorts = [
     { id: "short-01", title: "Short 01", cover: "", video: "", views: "", date: "", latest: true, popular: false },
     { id: "short-02", title: "Short 02", cover: "", video: "", views: "", date: "", latest: true, popular: false },
@@ -9,16 +11,17 @@ const shorts = [
     { id: "short-08", title: "Short 08", cover: "", video: "", views: "", date: "", latest: true, popular: false },
     { id: "short-09", title: "Short 09", cover: "", video: "", views: "", date: "", latest: true, popular: false },
     { id: "short-10", title: "Short 10", cover: "", video: "", views: "", date: "", latest: true, popular: false }
-];
+].sort((first, second) => second.date.localeCompare(first.date));
 
 const grid = document.querySelector("#shorts-grid");
+const catalogCount = document.querySelector("#shorts-count");
 const emptyMessage = document.querySelector("#shorts-empty");
 const loadMoreButton = document.querySelector("#load-more");
 const filterButtons = [...document.querySelectorAll(".shorts-filter")];
 const dialog = document.querySelector("#shorts-dialog");
 const player = document.querySelector(".shorts-player");
 const closeButton = document.querySelector(".shorts-dialog-close");
-const pageSize = 10;
+const pageSize = 12;
 let activeFilter = "all";
 let visibleCount = pageSize;
 
@@ -39,6 +42,7 @@ function makeCard(short) {
     if (short.cover) {
         const cover = document.createElement("img");
         cover.className = "short-card__art short-card__image";
+        cover.loading = "lazy";
         cover.src = short.cover;
         cover.alt = "";
         button.append(cover);
@@ -74,7 +78,7 @@ function makeCard(short) {
 
 function render() {
     const result = matchingShorts();
-    grid.replaceChildren(...result.slice(0, visibleCount).map(makeCard));
+    grid.append(...result.slice(grid.childElementCount, visibleCount).map(makeCard));
     emptyMessage.hidden = result.length > 0;
     loadMoreButton.hidden = visibleCount >= result.length;
 }
@@ -97,6 +101,7 @@ filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
         activeFilter = button.dataset.filter;
         visibleCount = pageSize;
+        grid.replaceChildren();
         filterButtons.forEach((filter) => {
             const isActive = filter === button;
             filter.classList.toggle("is-active", isActive);
@@ -119,4 +124,5 @@ dialog.addEventListener("cancel", () => {
     closeShort();
 });
 
+catalogCount.textContent = shorts.length;
 render();
