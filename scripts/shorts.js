@@ -1,5 +1,5 @@
 // Add new entries anywhere in this list. Use YYYY-MM-DD for the publication date.
-// Entries without a date appear last, in their original order.
+// Entries without a date appear last, ordered by Short number (highest first).
 const shorts = [
     { id: "short-01", title: "Short 01", cover: "", video: "", views: "", date: "", latest: true, popular: false },
     { id: "short-02", title: "Short 02", cover: "", video: "", views: "", date: "", latest: true, popular: false },
@@ -11,7 +11,16 @@ const shorts = [
     { id: "short-08", title: "Short 08", cover: "", video: "", views: "", date: "", latest: true, popular: false },
     { id: "short-09", title: "Short 09", cover: "", video: "", views: "", date: "", latest: true, popular: false },
     { id: "short-10", title: "Short 10", cover: "", video: "", views: "", date: "", latest: true, popular: false }
-].sort((first, second) => second.date.localeCompare(first.date));
+].sort((first, second) => {
+    const dateOrder = (second.date || "").localeCompare(first.date || "");
+    return dateOrder || shortNumber(second) - shortNumber(first);
+});
+
+function shortNumber(short) {
+    const titleNumber = /^Short\s+(\d+)$/i.exec(short.title);
+    const idNumber = /^short-(\d+)$/i.exec(short.id);
+    return Number(titleNumber?.[1] ?? idNumber?.[1] ?? 0);
+}
 
 const grid = document.querySelector("#shorts-grid");
 const catalogCount = document.querySelector("#shorts-count");
