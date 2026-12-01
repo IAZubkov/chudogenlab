@@ -114,40 +114,176 @@ body {
     font-weight: 700;
 }
 
-dialog {
-    border: none;
-    border-radius: 24px;
-    padding: 18px;
-    width: min(480px, 90vw);
-    max-height: 90vh;
-    text-align: center;
-    background: white;
+.character-dialog {
+    width: min(960px, calc(100% - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #e5d9f3;
+    border-radius: 26px;
+    background: #fff;
     color: #231b30;
+    box-shadow: 0 24px 80px #24123955;
 }
 
-dialog::backdrop {
-    background: rgba(20, 10, 35, .75);
+.character-dialog[open] {
+    animation: profile-arrive .22s ease-out both;
+}
+
+@keyframes profile-arrive {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.character-dialog::backdrop {
+    background: #241239a6;
     backdrop-filter: blur(6px);
 }
 
-dialog img {
+body:has(.character-dialog[open]) { overflow: hidden; }
+
+.character-dialog__layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    background: linear-gradient(140deg, #fff, #f9f5fe);
+}
+
+.character-dialog__portrait {
+    display: grid;
+    place-items: center;
+    padding: clamp(16px, 3vw, 32px);
+    background: linear-gradient(155deg, #e9dafb, #f9f4ff 60%, #edf5d9);
+}
+
+.character-dialog__portrait img {
+    display: block;
     width: 100%;
-    max-height: 70vh;
+    height: clamp(280px, 64dvh, 580px);
     object-fit: contain;
-    border-radius: 14px;
 }
 
 .close-dialog {
     position: absolute;
-    right: 26px;
-    top: 26px;
-    width: 40px;
-    height: 40px;
-    border: 0;
+    z-index: 1;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #e5d9f3;
     border-radius: 50%;
-    background: white;
-    font-size: 28px;
+    background: #fff;
+    color: #452568;
+    font: 28px/1 Arial, sans-serif;
     cursor: pointer;
+}
+
+.character-dialog__profile {
+    min-width: 0;
+    padding: 52px clamp(20px, 3vw, 38px) 28px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.character-dialog__profile h2 {
+    margin: 0;
+    color: #32184d;
+    font-size: clamp(30px, 5vw, 54px);
+    line-height: 1.04;
+    letter-spacing: -.035em;
+}
+
+.character-dialog__profile p { margin: 0; }
+
+.character-dialog__profile .character-dialog__nickname {
+    margin: 8px 0 18px;
+    color: #65349a;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.character-dialog__profile h3 {
+    margin: 16px 0 5px;
+    color: #452568;
+    font-size: .95rem;
+}
+
+.character-dialog__traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.character-dialog__traits li {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #e9f6c6;
+    color: #344519;
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.character-dialog__profile blockquote {
+    margin: 0;
+    padding: 9px 12px;
+    border-left: 3px solid #aa7cda;
+    border-radius: 0 10px 10px 0;
+    background: #f0e6fb;
+    color: #452568;
+    font-style: italic;
+}
+
+.character-dialog__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.character-dialog__nav button {
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid #d4bde9;
+    border-radius: 14px;
+    background: #fff;
+    color: #452568;
+    font: inherit;
+    font-size: .875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.character-dialog__nav button:last-child {
+    border-color: #b9db57;
+    background: #d0ef78;
+    color: #273612;
+}
+
+.character-dialog__nav button:hover,
+.close-dialog:hover { background: #efe1fb; }
+
+.character-dialog button:focus-visible {
+    outline: 2px solid #7935d3;
+    outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+    .character-dialog__layout { grid-template-columns: minmax(0, 1fr); }
+    .character-dialog__portrait img { height: min(52dvh, 420px); }
+    .character-dialog__profile { padding-top: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .character-dialog[open] { animation: none; }
+    .character-dialog__nav button { transition: none; }
 }
 
 footer {

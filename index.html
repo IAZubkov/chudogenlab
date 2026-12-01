@@ -6,6 +6,8 @@
     <title>Chudogen Lab</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/adaptive.css">
+    <link rel="stylesheet" href="css/chudogen-intro.css">
+    <script src="scripts/chudogen-intro.js" defer></script>
 </head>
 <body>
     <header class="header">
@@ -80,6 +82,7 @@
                             Watch Shorts
                         </a>
                         <a href="support.html" class="hero__support">Support the Lab</a>
+                        <button class="hero__support intro-trigger" type="button" data-play-intro aria-controls="intro-dialog" aria-haspopup="dialog">Meet Chudogen</button>
                     </div>
                 </div>
                 <div class="hero__cast" aria-hidden="true">
@@ -116,5 +119,14 @@
     <footer class="footer">
         <p class="footer__copy">© ChudogenLab 2026</p>
     </footer>
+    <dialog class="intro-dialog" id="intro-dialog" aria-labelledby="intro-dialog-title">
+        <div class="intro-dialog__header">
+            <h2 id="intro-dialog-title">Meet Chudogen</h2>
+            <form method="dialog">
+                <button class="intro-dialog__close" type="submit" aria-label="Close video" autofocus>×</button>
+            </form>
+        </div>
+        <video class="intro-video" id="chudogen-intro" src="videos/Chudogen-lab-intro.MP4" controls playsinline preload="none" aria-labelledby="intro-dialog-title"></video>
+    </dialog>
 </body>
 </html>

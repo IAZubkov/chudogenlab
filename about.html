@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chudogen Lab</title>
+    <title>About | Chudogen Lab</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/adaptive.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/chudogen-intro.css">
+    <script src="scripts/chudogen-intro.js" defer></script>
 </head>
-<body>
+<body class="about-page">
     <header class="header">
         <div class="header__inner page-wrap">
             <a href="index.html" class="header__logo">
@@ -23,8 +26,8 @@
                 <nav class="header__nav" aria-label="Main navigation">
                     <ul class="header__menu">
                         <li><a href="shorts.html" class="header__link">Shorts</a></li>
-                        <li><a href="cast.html" class="header__link">Cast</a></li>
-                        <li><a href="about.html" class="header__link">About</a></li>
+                        <li><a href="characters.html" class="header__link">Characters</a></li>
+                        <li><a href="about.html" class="header__link" aria-current="page">About</a></li>
                         <li><a href="shop.html" class="header__link">Shop</a></li>
                     </ul>
                 </nav>
@@ -43,7 +46,91 @@
         </div>
     </header>
 
-    <main class="main"></main>
+    <main class="about-main">
+        <section class="about-hero" aria-labelledby="about-title">
+            <div class="about-hero__copy">
+                <h1 id="about-title">Welcome to <span>Chudogen Lab</span></h1>
+                <p>We’re an independent animation project making original 3D characters, short comedies, and absurd adventures with modern AI tools.</p>
+                <a class="about-button" href="shorts.html">Watch the Shorts</a>
+            </div>
+            <div class="about-hero__art">
+                <img class="about-hero__portrait" src="images/characters/chudogen-referens.webp" alt="Chudogen" width="720" height="1080" fetchpriority="high">
+            </div>
+        </section>
+
+        <section class="about-panel intro-section" aria-labelledby="intro-title">
+            <div class="intro-section__frame">
+                <video class="intro-video" id="chudogen-intro" src="videos/Chudogen-lab-intro.MP4" poster="images/chudogen-intro-poster.webp" playsinline preload="none" aria-labelledby="intro-title"></video>
+                <button class="intro-section__play" type="button" data-play-intro aria-label="Play Chudogen’s introduction" aria-controls="chudogen-intro">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l12-7z"/></svg>
+                </button>
+            </div>
+            <div class="intro-section__copy">
+                <h2 id="intro-title">Meet Chudogen in 20 Seconds</h2>
+                <p>Meet the character at the heart of Chudogen Lab and hear him introduce himself in his own voice.</p>
+                <button class="about-button" type="button" data-play-intro aria-controls="chudogen-intro">Watch the Intro</button>
+            </div>
+        </section>
+
+        <section class="about-panel">
+            <h2>Our Story</h2>
+            <p>Chudogen Lab grew out of a love for expressive characters and the kind of comedy that takes a strange idea seriously. We tell stories in short bursts, with room for a small misunderstanding to snowball into an absurd adventure.</p>
+        </section>
+
+        <section class="about-universe" aria-labelledby="about-universe-title">
+            <div class="about-section-heading">
+                <div>
+                    <h2 id="about-universe-title">Our Universe</h2>
+                    <p>Chudogen shares a world with characters as different as Bear, Boss Boar, and Eagle. Put them in the same story and even an ordinary day can take a strange turn.</p>
+                </div>
+                <a class="about-button about-button--secondary" href="characters.html">Meet the Characters</a>
+            </div>
+            <div class="about-cast">
+                <figure>
+                    <img src="images/characters/bear.webp" alt="" width="720" height="1201" loading="lazy">
+                    <figcaption>Bear</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/characters/boss.webp" alt="" width="720" height="1080" loading="lazy">
+                    <figcaption>Boss Boar</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/characters/eagle.webp" alt="" width="720" height="1076" loading="lazy">
+                    <figcaption>Eagle</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <div class="about-pair">
+            <section class="about-panel about-panel--numbers">
+                <h2>Chudogen Lab in Numbers</h2>
+                <dl class="about-numbers">
+                    <div><dt>Original Shorts</dt><dd>100+</dd></div>
+                    <div><dt>Original characters</dt><dd>16</dd></div>
+                </dl>
+            </section>
+            <section class="about-panel about-panel--animation">
+                <h2>AI-Powered Animation</h2>
+                <p>AI tools give us room to explore visual ideas and try different ways to stage a scene. We shape those experiments around the character’s performance and the timing of the joke.</p>
+            </section>
+        </div>
+
+        <div class="about-pair">
+            <section class="about-panel about-panel--join">
+                <h2>Join the Adventure</h2>
+                <p>Pick a short and see what the cast gets up to.</p>
+                <div class="about-actions">
+                    <a class="about-button" href="shorts.html">Explore Shorts</a>
+                    <a class="about-button about-button--secondary" href="https://www.instagram.com/">Instagram</a>
+                </div>
+            </section>
+            <section class="about-panel about-panel--work">
+                <h2>Work with us</h2>
+                <p>Have a character, a comedy idea, or an animation project in mind? Tell us what you’d like to make together.</p>
+                <a class="about-button" href="work-with-us.html">Discuss a Project</a>
+            </section>
+        </div>
+    </main>
 
     <footer class="footer">
         <p class="footer__copy">© ChudogenLab 2026</p>

@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chudogen Lab</title>
+    <title>Shop | Chudogen Lab</title>
+    <meta name="description" content="Wear the Chaos. Official Chudogen Lab merchandise is coming soon.">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/adaptive.css">
+    <link rel="stylesheet" href="css/shop.css">
 </head>
-<body>
+<body class="shop-page">
     <header class="header">
         <div class="header__inner page-wrap">
             <a href="index.html" class="header__logo">
@@ -23,9 +25,9 @@
                 <nav class="header__nav" aria-label="Main navigation">
                     <ul class="header__menu">
                         <li><a href="shorts.html" class="header__link">Shorts</a></li>
-                        <li><a href="cast.html" class="header__link">Cast</a></li>
+                        <li><a href="characters.html" class="header__link">Characters</a></li>
                         <li><a href="about.html" class="header__link">About</a></li>
-                        <li><a href="shop.html" class="header__link">Shop</a></li>
+                        <li><a href="shop.html" class="header__link" aria-current="page">Shop</a></li>
                     </ul>
                 </nav>
                 <a href="work-with-us.html" class="header__cta">Work with us</a>
@@ -43,7 +45,22 @@
         </div>
     </header>
 
-    <main class="main"></main>
+    <main class="shop-main">
+        <h1 class="shop-screen-reader">Chudogen Lab Shop: Wear the Chaos. Official merchandise coming soon.</h1>
+        <img class="shop-banner" src="images/banner-shop.webp" alt="Chudogen and friends inside the Chudogen Lab Shop" width="1600" height="901" fetchpriority="high">
+        <a class="shop-instagram" href="https://www.instagram.com/">Follow Us on Instagram</a>
+        <section class="shop-categories" aria-labelledby="shop-categories-title">
+            <h2 id="shop-categories-title">Merch Categories</h2>
+            <ul>
+                <li>T-shirts</li>
+                <li>Hoodies</li>
+                <li>Caps</li>
+                <li>Mugs</li>
+                <li>Collectible Figures</li>
+                <li>Posters</li>
+            </ul>
+        </section>
+    </main>
 
     <footer class="footer">
         <p class="footer__copy">© ChudogenLab 2026</p>
