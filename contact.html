@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chudogen Lab</title>
+    <title>Contact | Chudogen Lab</title>
+    <meta name="description" content="Contact Chudogen Lab with questions, creative ideas, or brand partnership inquiries.">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/adaptive.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <script src="scripts/contact.js" defer></script>
 </head>
-<body>
+<body class="contact-page">
     <header class="header">
         <div class="header__inner page-wrap">
             <a href="index.html" class="header__logo">
@@ -29,21 +32,82 @@
                     </ul>
                 </nav>
                 <a href="work-with-us.html" class="header__cta">Work with us</a>
-                <a href="contact.html" class="header__contact-link">Contact</a>
+                <a href="contact.html" class="header__contact-link" aria-current="page">Contact</a>
             </div>
 
             <div class="header__social">
                 <a href="https://www.instagram.com/" class="header__social-link" aria-label="Instagram">
                     <img src="images/Instagram.png" alt="" width="36" height="36">
                 </a>
-                <a href="https://www.youtube.com/" class="header__social-link" aria-label="YouTube">
+                <a href="https://www.youtube.com/@ChudogenLabOfficial" class="header__social-link" aria-label="YouTube">
                     <img src="images/YouTube.png" alt="" height="36" width="52">
                 </a>
             </div>
         </div>
     </header>
 
-    <main class="main"></main>
+    <main class="contact-main">
+        <section class="contact-intro" aria-labelledby="contact-title">
+            <h1 id="contact-title">Let's Get in Touch.</h1>
+            <p>Have an idea, a question, or a little chaos to share? We'd love to hear from you.</p>
+        </section>
+
+        <div class="contact-layout">
+            <section class="contact-form-panel" aria-labelledby="contact-form-title">
+                <h2 id="contact-form-title">Write to the Lab</h2>
+                <p id="contact-form-note">This form opens a draft in your email app for you to review and send.</p>
+                <form class="contact-form" id="contact-form" action="mailto:chudogenlab@gmail.com" method="post" enctype="text/plain" aria-describedby="contact-form-note">
+                    <div class="contact-form__row">
+                        <label for="contact-name">Name
+                            <input id="contact-name" name="name" autocomplete="name" required>
+                        </label>
+                        <label for="contact-email">Email
+                            <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                        </label>
+                    </div>
+                    <label for="contact-subject">Subject
+                        <input id="contact-subject" name="subject" required>
+                    </label>
+                    <label for="contact-message">Message
+                        <textarea id="contact-message" name="message" rows="7" required></textarea>
+                    </label>
+                    <button class="contact-submit" type="submit">Open Email Draft</button>
+                </form>
+            </section>
+
+            <aside class="contact-side" aria-label="Contact options">
+                <section class="contact-card">
+                    <h2>General Inquiries</h2>
+                    <p>Questions about the characters, shorts, or the studio?</p>
+                    <a href="mailto:chudogenlab@gmail.com">chudogenlab@gmail.com</a>
+                </section>
+                <section class="contact-card contact-card--partnerships">
+                    <h2>Brand Partnerships</h2>
+                    <p>Share a campaign brief or explore what we can create together.</p>
+                    <div class="contact-links">
+                        <a href="mailto:chudogenlab@gmail.com?subject=Brand%20partnership">Email Partnerships</a>
+                        <a href="work-with-us.html">Work with us</a>
+                    </div>
+                </section>
+                <section class="contact-card">
+                    <h2>Social Media</h2>
+                    <div class="contact-links">
+                        <a href="https://www.instagram.com/">Instagram</a>
+                        <a href="https://www.youtube.com/@ChudogenLabOfficial">YouTube</a>
+                    </div>
+                </section>
+                <section class="contact-card contact-card--media">
+                    <h2>Media Kit</h2>
+                    <p>See the latest performance figures and audience breakdown.</p>
+                    <a href="work-with-us.html#media-kit">View Media Kit</a>
+                </section>
+            </aside>
+
+            <div class="contact-portrait">
+                <img id="contact-portrait" src="images/chudogen-contact.webp" width="900" height="1200" alt="Chudogen wearing a headset" loading="lazy">
+            </div>
+        </div>
+    </main>
 
     <footer class="footer">
         <p class="footer__copy">© ChudogenLab 2026</p>
