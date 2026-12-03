@@ -106,32 +106,34 @@ function closeShort() {
     if (dialog.open) dialog.close();
 }
 
-filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-        activeFilter = button.dataset.filter;
-        visibleCount = pageSize;
-        grid.replaceChildren();
-        filterButtons.forEach((filter) => {
-            const isActive = filter === button;
-            filter.classList.toggle("is-active", isActive);
-            filter.setAttribute("aria-pressed", String(isActive));
+if (grid) {
+    filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            activeFilter = button.dataset.filter;
+            visibleCount = pageSize;
+            grid.replaceChildren();
+            filterButtons.forEach((filter) => {
+                const isActive = filter === button;
+                filter.classList.toggle("is-active", isActive);
+                filter.setAttribute("aria-pressed", String(isActive));
+            });
+            render();
         });
+    });
+
+    loadMoreButton.addEventListener("click", () => {
+        visibleCount += pageSize;
         render();
     });
-});
 
-loadMoreButton.addEventListener("click", () => {
-    visibleCount += pageSize;
+    closeButton.addEventListener("click", closeShort);
+    dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) closeShort();
+    });
+    dialog.addEventListener("cancel", () => {
+        closeShort();
+    });
+
+    catalogCount.textContent = shorts.length;
     render();
-});
-
-closeButton.addEventListener("click", closeShort);
-dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) closeShort();
-});
-dialog.addEventListener("cancel", () => {
-    closeShort();
-});
-
-catalogCount.textContent = shorts.length;
-render();
+}

@@ -6,127 +6,143 @@
     <title>Chudogen Lab</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/adaptive.css">
-    <link rel="stylesheet" href="css/chudogen-intro.css">
-    <script src="scripts/chudogen-intro.js" defer></script>
+    <link rel="stylesheet" href="css/living-universe/home.css">
+    <link rel="stylesheet" href="css/living-universe/transport.css">
+    <link rel="stylesheet" href="css/living-universe/environment.css">
+    <link rel="stylesheet" href="css/living-universe/globe.css">
+    <link rel="stylesheet" href="css/living-universe/shorts-carousel.css">
+    <script src="scripts/shorts.js" defer></script>
+    <script src="scripts/living-universe/home.js" defer></script>
+    <script src="scripts/living-universe/shorts-carousel.js" defer></script>
+    <script src="scripts/living-universe/transport.js" defer></script>
+    <script src="scripts/living-universe/environment.js" defer></script>
+    <script src="scripts/living-universe/globe-map.js" defer></script>
+    <script src="scripts/living-universe/globe.js" defer></script>
 </head>
-<body>
-    <header class="header">
-        <div class="header__inner page-wrap">
-            <a href="index.html" class="header__logo">
-                <img src="images/logo.png" alt="Chudogen Lab" width="263" height="28">
-            </a>
-
-            <input type="checkbox" id="menu-toggle" class="header__toggle" hidden>
-            <label for="menu-toggle" class="header__burger" aria-label="Open menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </label>
-
-            <div class="header__cluster">
-                <nav class="header__nav" aria-label="Main navigation">
-                    <ul class="header__menu">
-                        <li><a href="shorts.html" class="header__link">Shorts</a></li>
-                        <li><a href="characters.html" class="header__link">Characters</a></li>
-                        <li><a href="about.html" class="header__link">About</a></li>
-                        <li><a href="shop.html" class="header__link">Shop</a></li>
-                    </ul>
-                </nav>
-
-                <a href="work-with-us.html" class="header__cta">Work with us</a>
-
-                <a href="contact.html" class="header__contact-link">Contact</a>
+<body class="universe-home">
+    <svg class="universe-icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+        <symbol id="icon-shorts" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="m10 8 5 4-5 4z"/></symbol>
+        <symbol id="icon-characters" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M17 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 2 4v2"/></symbol>
+        <symbol id="icon-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+        <symbol id="icon-universe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-28 12 12)"/></symbol>
+        <symbol id="icon-shop" viewBox="0 0 24 24"><path d="M5 8h14l2 12H3L5 8Zm4 2V7a3 3 0 0 1 6 0v3"/></symbol>
+        <symbol id="icon-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18m-10 0v2h2v-2"/></symbol>
+        <symbol id="icon-contact" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+        <symbol id="icon-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></symbol>
+        <symbol id="icon-support" viewBox="0 0 24 24"><path d="M12 20 4 12C0 8 6 2 10 6l2 2 2-2c4-4 10 2 6 6z"/></symbol>
+        <symbol id="icon-previous" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+        <symbol id="icon-next" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    </svg>
+    <div class="universe-backdrop" aria-hidden="true">
+        <canvas class="universe-environment" data-universe-layer="environment"></canvas>
+        <div class="universe-globe" data-universe-layer="globe">
+            <div class="universe-globe__fallback">
+                <img class="universe-globe__orbit" src="images/living-universe/effects/earth-orbit.png" width="1774" height="887" alt="">
+                <img class="universe-globe__earth" src="images/living-universe/effects/earth-hologram.png" width="1536" height="1024" alt="">
             </div>
+            <canvas class="universe-globe__canvas"></canvas>
+        </div>
+        <span class="universe-globe-mark" data-universe-layer="globe-mark">CG</span>
+    </div>
 
-            <div class="header__social">
-                <a href="#" class="header__social-link" aria-label="Instagram">
-                    <img src="images/Instagram.png" alt="" width="36" height="36">
-                </a>
-                <a href="#" class="header__social-link" aria-label="YouTube">
-                    <img src="images/YouTube.png" alt="" height="36" width="52">
-                </a>
-            </div>
+    <header class="universe-header">
+        <a class="universe-logo" href="index.html" aria-label="Chudogen Lab Home">
+            <img class="universe-logo__mark" src="images/living-universe/logo/chudogen-logo.png" width="1536" height="1024" alt="">
+            <span class="universe-logo__wordmark" aria-hidden="true"><span>CHUDOGEN</span><span>LAB</span></span>
+        </a>
+        <nav class="universe-nav" aria-label="Main navigation">
+            <a href="index.html" aria-current="page"><svg class="universe-icon" aria-hidden="true"><use href="#icon-home"/></svg><span data-label="home">Home</span></a>
+            <a href="shorts.html"><svg class="universe-icon" aria-hidden="true"><use href="#icon-shorts"/></svg><span data-label="shorts">Shorts</span></a>
+            <a href="characters.html"><svg class="universe-icon" aria-hidden="true"><use href="#icon-characters"/></svg><span data-label="characters">Characters</span></a>
+            <a href="about.html"><svg class="universe-icon" aria-hidden="true"><use href="#icon-about"/></svg><span data-label="about">About</span></a>
+            <a href="shop.html"><svg class="universe-icon" aria-hidden="true"><use href="#icon-shop"/></svg><span data-label="shop">Shop</span></a>
+            <a href="work-with-us.html"><svg class="universe-icon" aria-hidden="true"><use href="#icon-work"/></svg><span data-label="work">Work with us</span></a>
+            <a href="contact.html"><svg class="universe-icon" aria-hidden="true"><use href="#icon-contact"/></svg><span data-label="contact">Contact</span></a>
+        </nav>
+        <div class="universe-controls">
+            <a class="universe-social" href="https://www.instagram.com/" aria-label="Instagram"><img src="images/Instagram.png" alt="" width="24" height="24"></a>
+            <a class="universe-social" href="https://www.youtube.com/@ChudogenLabOfficial" aria-label="YouTube"><img src="images/YouTube.png" alt="" width="30" height="24"></a>
+            <a class="universe-social universe-support" href="support.html" aria-label="Support the Lab" data-aria-label="support" title="Support the Lab"><svg class="universe-icon" aria-hidden="true"><use href="#icon-support"/></svg></a>
+            <select id="universe-language" aria-label="Language">
+                <option value="en">EN</option>
+                <option value="ru">RU</option>
+            </select>
+            <button type="button" id="universe-motion" aria-pressed="true">Motion ON</button>
         </div>
     </header>
 
-    <main class="main">
-        <section class="hero" aria-label="Hero">
-            <div class="hero__inner page-wrap">
-                <div class="hero__content">
-                    <h1 class="hero__title">
-                        <span class="hero__text-stack">
-                            <span class="hero__text-stroke" aria-hidden="true">CHUDOGEN</span>
-                            <span class="hero__text-fill">CHUDOGEN</span>
-                        </span>
-                        <span class="hero__text-stack">
-                            <span class="hero__text-stroke" aria-hidden="true">LAB</span>
-                            <span class="hero__text-fill">LAB</span>
-                        </span>
-                    </h1>
-                    <p class="hero__subtitle">
-                        <span class="hero__text-stack">
-                            <span class="hero__text-stroke" aria-hidden="true">Animated shorts.</span>
-                            <span class="hero__text-fill">Animated shorts.</span>
-                        </span>
-                        <span class="hero__text-stack">
-                            <span class="hero__text-stroke" aria-hidden="true">Unexpected chaos.</span>
-                            <span class="hero__text-fill">Unexpected chaos.</span>
-                        </span>
-                    </p>
-                    <div class="hero__actions">
-                        <a href="shorts.html" class="hero__button">
-                            <svg class="hero__button-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="12" cy="12" r="11" fill="currentColor" opacity="0.25"/>
-                                <path fill="currentColor" d="M10 8.5v7l6-3.5-6-3.5z"/>
-                            </svg>
-                            Watch Shorts
-                        </a>
-                        <a href="support.html" class="hero__support">Support the Lab</a>
-                        <button class="hero__support intro-trigger" type="button" data-play-intro aria-controls="intro-dialog" aria-haspopup="dialog">Meet Chudogen</button>
-                    </div>
+    <main class="universe-main">
+        <section class="universe-hero" aria-labelledby="universe-title">
+            <div class="universe-layer" data-universe-layer="plants" aria-hidden="true"></div>
+            <div class="universe-layer" data-universe-layer="fountains" aria-hidden="true"></div>
+            <div class="universe-layer universe-transport" data-universe-layer="transport" aria-hidden="true"></div>
+            <div class="universe-layer universe-cast" data-universe-layer="characters" aria-hidden="true">
+                <div class="universe-character universe-character--chudogen-girlfriend">
+                    <img class="universe-character__media" src="images/living-universe/characters/chudogen-girlfriend.png" width="1025" height="1535" alt="">
                 </div>
-                <div class="hero__cast" aria-hidden="true">
-                    <img
-                        class="hero__character hero__character--chudogen"
-                        src="images/chudogen.webp"
-                    srcset="images/chudogen-mobile.webp 600w, images/chudogen.webp 1040w"
-                    sizes="(max-width: 440px) 45vw, 600px"
-                    loading="eager"
-                    decoding="async"
-                    fetchpriority="high"
-                        alt=""
-                        width="1040"
-                        height="1512"
-                    >
-                    <img
-                        class="hero__character hero__character--group"
-                        src="images/eagle-girls.webp"
-                    srcset="images/eagle-girls-mobile.webp 600w, images/eagle-girls.webp 1221w"
-                    sizes="(max-width: 440px) 45vw, 600px"
-                    loading="eager"
-                    decoding="async"
-                    fetchpriority="high"
-                        alt=""
-                        width="1221"
-                        height="1289"
-                    >
+                <div class="universe-character universe-character--chudogen">
+                    <img class="universe-character__media" src="images/living-universe/characters/chudogen.png" width="1086" height="1448" alt="">
                 </div>
+                <div class="universe-character universe-character--eagle">
+                    <img class="universe-character__media" src="images/living-universe/characters/eagle.png?v=2" width="941" height="1672" alt="">
+                </div>
+                <div class="universe-character universe-character--eagle-girlfriend">
+                    <img class="universe-character__media" src="images/living-universe/characters/eagle-girlfriend.png" width="1025" height="1535" alt="">
+                </div>
+            </div>
+            <div class="universe-layer" data-universe-layer="holograms" aria-hidden="true"></div>
+            <div class="universe-hero__copy" data-universe-layer="interface">
+                <p class="universe-kicker" data-label="universe">ANIMATION UNIVERSE</p>
+                <h1 id="universe-title"><span>CHUDOGEN</span> <strong>LAB</strong></h1>
+                <p class="universe-subtitle"><span data-label="animated">Animated shorts.</span><span data-label="chaos">Unexpected chaos.</span></p>
+                <a class="universe-watch" href="shorts.html"><svg class="universe-icon" aria-hidden="true"><use href="#icon-play"/></svg><span data-label="watch">Watch Shorts</span></a>
             </div>
         </section>
 
+        <div class="universe-dock">
+            <nav class="universe-panels" aria-label="Explore Chudogen Lab">
+                <a href="characters.html">
+                    <svg class="universe-icon" aria-hidden="true"><use href="#icon-characters"/></svg>
+                    <span><strong data-label="characters">Characters</strong><small data-label="heroes">Meet the heroes</small></span>
+                </a>
+                <a href="about.html">
+                    <svg class="universe-icon" aria-hidden="true"><use href="#icon-universe"/></svg>
+                    <span><strong data-label="ourUniverse">Our Universe</strong><small data-label="explore">Explore the world</small></span>
+                </a>
+                <a href="shorts.html" class="universe-panel--featured">
+                    <svg class="universe-icon" aria-hidden="true"><use href="#icon-shorts"/></svg>
+                    <span><strong data-label="shorts">Shorts</strong><small data-label="watchNow">Watch now</small></span>
+                </a>
+                <a href="shop.html">
+                    <svg class="universe-icon" aria-hidden="true"><use href="#icon-shop"/></svg>
+                    <span><strong data-label="shop">Shop</strong><small data-label="merch">Official merch</small></span>
+                </a>
+                <a href="work-with-us.html">
+                    <svg class="universe-icon" aria-hidden="true"><use href="#icon-work"/></svg>
+                    <span><strong data-label="work">Work with us</strong><small data-label="collab">Brand &amp; collab</small></span>
+                </a>
+            </nav>
+            <section class="universe-recent" aria-labelledby="universe-recent-title">
+                <h2 id="universe-recent-title" data-label="recent">Latest Shorts</h2>
+                <button class="universe-carousel-arrow" type="button" data-carousel-direction="-1" data-aria-label="previous" aria-label="Previous Shorts" aria-controls="universe-carousel" hidden><svg class="universe-icon" aria-hidden="true"><use href="#icon-previous"/></svg></button>
+                <div class="universe-carousel" id="universe-carousel" role="group" aria-labelledby="universe-recent-title" tabindex="0" hidden></div>
+                <button class="universe-carousel-arrow" type="button" data-carousel-direction="1" data-aria-label="next" aria-label="Next Shorts" aria-controls="universe-carousel" hidden><svg class="universe-icon" aria-hidden="true"><use href="#icon-next"/></svg></button>
+                <div class="universe-carousel-dots" id="universe-carousel-dots" hidden></div>
+                <a id="universe-catalog-link" href="shorts.html" data-label="catalog">Browse the catalog</a>
+            </section>
+        </div>
     </main>
 
-    <footer class="footer">
-        <p class="footer__copy">© ChudogenLab 2026</p>
+    <footer class="universe-footer">
+        <small>© ChudogenLab 2026</small>
     </footer>
-    <dialog class="intro-dialog" id="intro-dialog" aria-labelledby="intro-dialog-title">
-        <div class="intro-dialog__header">
-            <h2 id="intro-dialog-title">Meet Chudogen</h2>
-            <form method="dialog">
-                <button class="intro-dialog__close" type="submit" aria-label="Close video" autofocus>×</button>
-            </form>
+    <dialog class="universe-short-dialog" id="universe-short-dialog" aria-labelledby="universe-short-title">
+        <div class="universe-short-dialog__header">
+            <h2 id="universe-short-title"></h2>
+            <button type="button" data-short-close data-label="closeShort" autofocus>Close</button>
         </div>
-        <video class="intro-video" id="chudogen-intro" src="videos/Chudogen-lab-intro.MP4" controls playsinline preload="none" aria-labelledby="intro-dialog-title"></video>
+        <video controls playsinline preload="none"></video>
     </dialog>
 </body>
 </html>

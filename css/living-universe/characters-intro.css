@@ -1,0 +1,98 @@
+/* Fixed registration against each PNG: the approaching motion is in the clip. */
+.universe-character--chudogen {
+    --intro-height: 120.5%;
+    --intro-x: -1.1%;
+    --intro-bottom: -11%;
+}
+
+.universe-character--chudogen-girlfriend {
+    --intro-height: 129%;
+    --intro-x: 6.2%;
+    --intro-bottom: 0%;
+}
+
+.universe-character--eagle {
+    --intro-height: 100.7%;
+    --intro-x: .2%;
+    --intro-bottom: -.6%;
+}
+
+.universe-character--eagle-girlfriend {
+    --intro-height: 104.5%;
+    --intro-x: .6%;
+    --intro-bottom: -4.3%;
+}
+
+.universe-character__intro {
+    position: absolute;
+    left: calc(50% + var(--intro-x));
+    bottom: var(--intro-bottom);
+    display: block;
+    width: auto;
+    height: var(--intro-height);
+    aspect-ratio: 4 / 7;
+    object-fit: contain;
+    transform: translate3d(calc(-50% + var(--intro-path-x, 0px)), var(--intro-path-y, 0px), 0);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.universe-character.is-intro-playing .universe-character__intro {
+    visibility: visible;
+}
+
+.universe-character__intro-shadow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100px;
+    height: 20px;
+    transform-origin: 0 0;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgb(12 8 35 / 77%), rgb(12 8 35 / 25%) 49%, transparent 74%);
+    pointer-events: none;
+    visibility: hidden;
+}
+.universe-character.is-intro-playing .universe-character__intro-shadow { visibility: visible; }
+
+.universe-cast.is-intro-preparing .universe-character__media,
+.universe-cast.is-intro-preparing .universe-character::before,
+.universe-character.is-intro-playing .universe-character__media,
+.universe-character.is-intro-playing::before {
+    visibility: hidden;
+}
+
+/* Restore PNGs immediately while the motion change is handled in JS. */
+.universe-home[data-motion="off"] :is(.universe-character__intro, .universe-character__intro-shadow) { visibility: hidden; }
+.universe-home[data-motion="off"] .universe-character__media,
+.universe-home[data-motion="off"] .universe-character::before { visibility: visible; }
+
+.universe-character__media.is-intro-settling {
+    animation: character-intro-settle 135ms ease-out;
+}
+
+@keyframes character-intro-settle {
+    from { opacity: .82; }
+    to { opacity: 1; }
+}
+
+.universe-footer { position: relative; }
+.universe-intro-replay {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 3px 7px;
+    border: 1px solid #9fbbff70;
+    border-radius: 6px;
+    background: #171634c9;
+    color: #d9efff;
+    font: 700 .68rem/1.15 "Montserrat", sans-serif;
+    cursor: pointer;
+}
+.universe-intro-replay:disabled { opacity: .55; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+    .universe-character__intro, .universe-character__intro-shadow { visibility: hidden !important; }
+    .universe-character__media,
+    .universe-character::before { visibility: visible !important; }
+}
