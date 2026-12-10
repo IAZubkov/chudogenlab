@@ -1,8 +1,8 @@
-(() => {
+shortsCatalog.then(entries => {
     const carousel = document.querySelector("#universe-carousel");
-    const available = typeof shorts === "undefined" ? [] : shorts
-        .filter(short => short.video && short.cover)
-        .slice(0, 10);
+    const available = entries
+        .sort((first, second) => second.views - first.views ||
+            (second.date || "").localeCompare(first.date || ""));
     if (!available.length) return;
 
     const emptyLink = document.querySelector("#universe-catalog-link");
@@ -11,16 +11,25 @@
     const dialog = document.querySelector("#universe-short-dialog");
     const player = dialog.querySelector("video");
     const close = dialog.querySelector("[data-short-close]");
-    const mobile = matchMedia("(max-width: 680px)");
+    const section = carousel.closest(".universe-recent");
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    const marker = document.createElement("span");
-    marker.className = "universe-cover__new";
-    marker.textContent = "NEW";
-
     let cards = [];
     let positions = 0;
     let active = 0;
-    const pageSize = () => mobile.matches ? 2 : 5;
+    let visibleCards = 1;
+    let autoplay;
+    let hovered = false;
+    let touching = false;
+
+    function motionEnabled() {
+        return document.body.dataset.motion === "on" && !reducedMotion.matches;
+    }
+
+    function scheduleAutoplay() {
+        clearTimeout(autoplay);
+        if (positions <= 1 || !motionEnabled() || hovered || touching || dialog.open || document.hidden) return;
+        autoplay = setTimeout(() => navigate((active + 1) % positions), 5000);
+    }
 
     function stopVideo() {
         if (!player.hasAttribute("src")) return;
@@ -35,7 +44,9 @@
         dialog.querySelector("h2").textContent = short.title;
         player.poster = short.cover;
         if (!dialog.open) dialog.showModal();
+        scheduleAutoplay();
         player.src = short.video;
+        player.play().catch(() => {});
     }
 
     function startFor(index) {
@@ -46,19 +57,25 @@
         active = index;
         arrows[0].disabled = index === 0;
         arrows[1].disabled = index === positions - 1;
-        const center = index + Math.floor((Math.min(pageSize(), cards.length) - 1) / 2);
+        const center = index + Math.floor((Math.min(visibleCards, cards.length) - 1) / 2);
         cards.forEach((card, i) => card.classList.toggle("is-centered", i === center));
-        [...dots.children].forEach((dot, i) => {
-            if (i === index) dot.setAttribute("aria-current", "true");
-            else dot.removeAttribute("aria-current");
-        });
+        dots.querySelector('[aria-current="true"]')?.removeAttribute("aria-current");
+        const dot = dots.children[index];
+        if (dot) {
+            dot.setAttribute("aria-current", "true");
+            const offset = dot.getBoundingClientRect().left - dots.getBoundingClientRect().left;
+            if (offset < 0 || offset + dot.offsetWidth > dots.clientWidth) {
+                dots.scrollLeft += offset - (dots.clientWidth - dot.offsetWidth) / 2;
+            }
+        }
     }
 
     function navigate(index, animate = true) {
         const target = Math.max(0, Math.min(index, positions - 1));
-        const smooth = animate && document.body.dataset.motion === "on" && !reducedMotion.matches;
+        const smooth = animate && motionEnabled();
         select(target);
         carousel.scrollTo({ left: startFor(target), behavior: smooth ? "smooth" : "auto" });
+        scheduleAutoplay();
     }
 
     function labelDots() {
@@ -73,13 +90,19 @@
     function refresh() {
         carousel.hidden = !cards.length;
         emptyLink.hidden = cards.length > 0;
-        arrows.forEach(arrow => { arrow.hidden = !cards.length; });
         if (!cards.length) {
+            arrows.forEach(arrow => { arrow.hidden = true; });
             dots.hidden = true;
+            positions = 0;
+            scheduleAutoplay();
             return;
         }
-        cards[0].append(marker);
-        const count = Math.max(1, cards.length - pageSize() + 1);
+
+        visibleCards = Number(getComputedStyle(section).getPropertyValue("--cover-count"));
+        const fits = cards.length <= visibleCards;
+        carousel.classList.toggle("fits", fits);
+        arrows.forEach(arrow => { arrow.hidden = fits; });
+        const count = fits ? 1 : cards.length - visibleCards + 1;
         if (count !== positions) {
             positions = count;
             dots.replaceChildren(...Array.from({ length: count }, (_, index) => {
@@ -113,7 +136,13 @@
         const title = document.createElement("span");
         title.className = "universe-cover__title";
         title.textContent = short.title;
-        button.append(image, title);
+        const art = document.createElement("span");
+        art.className = "universe-cover__art";
+        art.append(image);
+        const views = document.createElement("span");
+        views.className = "universe-cover__views";
+        views.textContent = formatShortViews(short.views);
+        button.append(art, title, views);
         button.addEventListener("click", () => openShort(short));
         return button;
     });
@@ -130,20 +159,50 @@
             }
         }
         if (closest !== active) select(closest);
+        scheduleAutoplay();
     }, { passive: true });
     carousel.addEventListener("keydown", event => {
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         event.preventDefault();
         navigate(active + (event.key === "ArrowLeft" ? -1 : 1));
     });
-    mobile.addEventListener("change", refresh);
-    new ResizeObserver(refresh).observe(carousel);
+    section.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse" || event.pointerType === "pen") {
+            hovered = true;
+            scheduleAutoplay();
+        }
+    });
+    section.addEventListener("pointerleave", () => {
+        hovered = false;
+        scheduleAutoplay();
+    });
+    carousel.addEventListener("touchstart", () => {
+        touching = true;
+        scheduleAutoplay();
+    }, { passive: true });
+    for (const type of ["touchend", "touchcancel"]) {
+        carousel.addEventListener(type, event => {
+            touching = event.touches.length > 0;
+            scheduleAutoplay();
+        }, { passive: true });
+    }
+    document.addEventListener("visibilitychange", scheduleAutoplay);
+    reducedMotion.addEventListener("change", scheduleAutoplay);
+    new MutationObserver(scheduleAutoplay).observe(document.body, { attributeFilter: ["data-motion"] });
+
+    new ResizeObserver(refresh).observe(section);
     new MutationObserver(labelDots).observe(document.documentElement, { attributeFilter: ["lang"] });
 
     close.addEventListener("click", () => {
         stopVideo();
         dialog.close();
     });
+    dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+    });
     dialog.addEventListener("cancel", stopVideo);
-    dialog.addEventListener("close", stopVideo);
-})();
+    dialog.addEventListener("close", () => {
+        stopVideo();
+        scheduleAutoplay();
+    });
+});

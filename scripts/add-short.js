@@ -1,12 +1,19 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const readline = require("node:readline");
-const vm = require("node:vm");
 const { randomUUID } = require("node:crypto");
 
-const catalogPath = path.join(__dirname, "shorts.js");
-const catalogStart = "const shorts = [\n";
-const catalogEnd = "\n].sort(";
+const catalogPath = path.join(__dirname, "..", "data", "shorts.json");
+const previewPath = path.join(path.dirname(catalogPath), "shorts-preview.js");
+
+function writePreview(json) {
+    const temporaryPath = `${previewPath}.tmp`;
+    fs.writeFileSync(temporaryPath,
+        "// Generated from shorts.json by scripts/add-short.js --sync-preview.\n" +
+        `window.localShortsCatalog = ${json.trimEnd()};\n`
+    );
+    fs.renameSync(temporaryPath, previewPath);
+}
 
 function localDate() {
     const now = new Date();
@@ -31,13 +38,7 @@ function addShort(short) {
     const temporary = fs.openSync(temporaryPath, "wx", fs.statSync(catalogPath).mode);
     let replaced = false;
     try {
-        const source = fs.readFileSync(catalogPath, "utf8");
-        const start = source.indexOf(catalogStart) + catalogStart.length;
-        const end = source.indexOf(catalogEnd, start);
-        if (!source.includes(catalogStart) || end === -1) {
-            throw new Error("Could not locate the Shorts catalog.");
-        }
-        const entries = vm.runInNewContext(`[${source.slice(start, end)}]`);
+        const entries = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
         const key = videoKey(short.video);
         if (entries.some(entry => entry.video && videoKey(entry.video.trim()) === key)) {
             throw new Error("This video is already in the catalog.");
@@ -47,11 +48,13 @@ function addShort(short) {
             short.id = `short-${randomUUID()}`;
         } while (entries.some(entry => entry.id === short.id));
 
-        const entry = JSON.stringify(short, null, 4).replace(/^/gm, "    ");
-        fs.writeFileSync(temporary, source.slice(0, start) + entry + ",\n" + source.slice(start));
+        entries.unshift(short);
+        const json = JSON.stringify(entries, null, 4) + "\n";
+        fs.writeFileSync(temporary, json);
         fs.renameSync(temporaryPath, catalogPath);
         replaced = true;
-        return entries.length + 1;
+        writePreview(json);
+        return entries.length;
     } finally {
         fs.closeSync(temporary);
         if (!replaced) fs.unlinkSync(temporaryPath);
@@ -59,6 +62,13 @@ function addShort(short) {
 }
 
 async function main() {
+    if (process.argv.includes("--sync-preview")) {
+        const json = fs.readFileSync(catalogPath, "utf8");
+        JSON.parse(json);
+        writePreview(json);
+        return;
+    }
+
     const input = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
     const lines = input[Symbol.asyncIterator]();
 
@@ -79,9 +89,9 @@ async function main() {
         const video = await ask("Video path or URL: ");
         const cover = await ask("Cover path or URL: ");
         const date = await ask(`Publication date [${today}]: `, validDate, today);
-        const views = await ask("Views: ", value => /^\d+$/.test(value));
+        const views = await ask("Views: ", value => /^\d+$/.test(value) && Number.isSafeInteger(Number(value)));
         const popular = await ask("Popular? [y/N]: ", value => /^(y|yes|n|no)$/i.test(value), "n");
-        const count = addShort({ title, cover, video, views, date, latest: true, popular: /^y/i.test(popular) });
+        const count = addShort({ title, cover, video, views: Number(views), date, latest: true, popular: /^y/i.test(popular) });
         console.log(`Short added. Catalog entries: ${count}.`);
     } finally {
         input.close();

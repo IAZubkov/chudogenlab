@@ -204,7 +204,8 @@ body::before {
 .header__social {
     display: flex;
     align-items: center;
-    gap: 14px;
+    flex: none;
+    gap: 8px;
     margin-left: 14px;
 }
 
@@ -213,19 +214,28 @@ body::before {
     line-height: 0;
 }
 
-.header__social-link img,
-.header__social-link[aria-label="Instagram"] img,
-.header__social-link[aria-label="YouTube"] img {
+.header-social-network img {
     display: block;
-    width: auto;
-    height: 36px;
-    max-height: 36px;
+    width: var(--header-social-icon, 27px);
+    height: var(--header-social-icon, 27px);
     object-fit: contain;
-    transition: transform 0.2s ease;
 }
 
-.header__social-link:hover img {
-    transform: scale(1.15);
+.header-social-network[aria-label="Instagram"] { --header-social-glow: #ef79d4; }
+.header-social-network[aria-label="Facebook"] { --header-social-glow: #519dff; }
+.header-social-network[aria-label="YouTube"] { --header-social-glow: #ff505c; }
+.header-social-network[aria-label="TikTok"] { --header-social-glow: #48eff0; }
+
+.header-social-network:is(:hover, :focus-visible) img {
+    filter: drop-shadow(0 0 4px var(--header-social-glow));
+}
+
+@media (1025px <= width <= 1240px) {
+    .header__inner { gap: 12px; }
+    .header__logo img { max-width: 218px; }
+    .header__menu { gap: 10px; }
+    .header__link, .header__contact-link, .header__cta { padding-inline: 20px; }
+    .header__social { margin-left: 0; }
 }
 
 .main {

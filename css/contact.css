@@ -122,6 +122,8 @@ html:has(> .contact-page) {
     padding: 8px;
     border-radius: 20px;
     background: linear-gradient(160deg, #d9c0f2, #f6e2f4 55%, #e0f1a8);
+}
+.contact-page[data-motion="on"] .contact-portrait {
     animation: contact-arrive .55s ease-out both;
 }
 .contact-portrait img {
@@ -173,7 +175,7 @@ html:has(> .contact-page) {
     .contact-side { grid-column: auto; grid-row: auto; grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .contact-portrait { animation: none; }
+    .contact-page[data-motion="on"] .contact-portrait { animation: none; }
     .contact-submit { transition: none; }
     .contact-submit:hover { transform: none; }
 }

@@ -1,0 +1,120 @@
+html:has(> .universe-home) {
+    height: auto;
+    overflow-x: clip;
+}
+
+.universe-home {
+    --universe-left: max(var(--universe-inset), env(safe-area-inset-left, 0px));
+    --universe-right: max(var(--universe-inset), env(safe-area-inset-right, 0px));
+    --universe-top: max(clamp(10px, 2svh, 20px), env(safe-area-inset-top, 0px));
+    --universe-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    padding: var(--universe-top) var(--universe-right) var(--universe-bottom) var(--universe-left);
+    overflow-x: clip;
+}
+
+@media (max-width: 1024px) {
+    .universe-home {
+        grid-template-rows: auto auto auto 1fr;
+        align-content: start;
+        background: #0b0e29;
+    }
+
+    /* The city fills the stage, independent of the height of the scrollable dock. */
+    .universe-main { display: contents; }
+    .universe-header { grid-row: 1; }
+    .universe-hero { grid-row: 2; }
+    .universe-dock { grid-row: 3; }
+    .universe-footer { grid-row: 4; align-self: end; }
+    .universe-backdrop {
+        grid-area: 1 / 1 / 3 / 2;
+        inset: calc(-1 * var(--universe-top)) calc(-1 * var(--universe-right)) 0 calc(-1 * var(--universe-left));
+        --globe-x: 73%;
+        --globe-y: 31%;
+        --globe-diameter: clamp(90px, 24vw, 225px);
+        overflow: clip;
+    }
+    .universe-globe-mark { font-size: clamp(25px, calc(var(--globe-diameter) * .32), 65px); }
+
+    .universe-hero {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        justify-items: start;
+        gap: clamp(14px, 3vw, 28px);
+        padding: clamp(18px, 4vw, 44px) 0 12px;
+    }
+    .universe-hero__copy { grid-row: 1; padding-inline: 4px; }
+    .universe-hero h1 { font-size: clamp(2rem, 6.4vw, 4.25rem); }
+    .universe-hero .universe-cast {
+        position: relative;
+        grid-row: 2;
+        grid-column: 1;
+        justify-self: center;
+        inset: auto;
+        display: grid;
+        grid-template-columns: minmax(0, .95fr) minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, .93fr);
+        align-items: end;
+        width: min(100%, 770px);
+        height: clamp(144px, 39vw, 323px);
+    }
+    .universe-character {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-width: 0;
+        height: calc(var(--character-height) * .64);
+        aspect-ratio: auto;
+        transform: none;
+    }
+    .universe-character__media { position: absolute; inset: 0; }
+    .universe-dock { width: min(100%, 900px); }
+}
+
+@media (max-width: 600px), (max-width: 1024px) and (max-height: 460px) and (orientation: landscape) {
+    .universe-backdrop {
+        --globe-x: 76%;
+        --globe-y: 33%;
+        --globe-diameter: clamp(70px, 24vw, 145px);
+    }
+    .universe-hero { padding-top: 16px; gap: 23px; }
+    .universe-hero h1 { font-size: clamp(1.6rem, 7.4vw, 2.75rem); }
+    .universe-hero .universe-cast { height: clamp(132px, 47vw, 260px); }
+}
+
+@media (max-width: 600px) {
+    .universe-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .universe-panels a, .universe-panels .universe-panel--featured { min-height: 66px; }
+    .universe-panels a:last-child { grid-column: 1 / -1; }
+}
+
+@media (701px <= width <= 1024px) and (orientation: landscape) {
+    .universe-hero {
+        grid-template-columns: minmax(0, .65fr) minmax(0, 1fr);
+        grid-template-rows: 1fr;
+        align-items: end;
+        min-height: clamp(184px, 53svh, 392px);
+    }
+    .universe-hero__copy { grid-row: 1; align-self: center; }
+    .universe-hero h1 { font-size: clamp(1.8rem, min(4.35vw, 10svh), 3.55rem); }
+    .universe-hero .universe-cast {
+        grid-row: 1;
+        grid-column: 2;
+        height: clamp(112px, min(28vw, 40svh), 296px);
+    }
+    .universe-backdrop { --globe-y: 34%; --globe-diameter: clamp(88px, 26svh, 196px); }
+}
+
+@media (1025px <= width <= 1550px) {
+    .universe-hero h1 {
+        font-size: clamp(2rem, min(4.25vw, 8.2svh), 4.25rem);
+    }
+}
+
+@media (min-width: 1025px) and (max-aspect-ratio: 5 / 4) {
+    .universe-backdrop { --globe-diameter: min(calc(var(--city-cover-width) * .244), 43vw); }
+    .universe-globe-mark { font-size: clamp(40px, calc(var(--globe-diameter) * .24), 129px); }
+}
+
+@media (min-width: 1025px) and (min-aspect-ratio: 12 / 5) {
+    .universe-backdrop { --globe-y: 25%; --globe-diameter: min(calc(var(--city-cover-width) * .244), 43svh); }
+    .universe-globe-mark { font-size: clamp(30px, calc(var(--globe-diameter) * .24), 129px); }
+}

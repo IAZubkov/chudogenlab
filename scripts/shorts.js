@@ -1,21 +1,3 @@
-// Add new entries anywhere in this list. Use YYYY-MM-DD for the publication date.
-// Entries without a date appear last, ordered by Short number (highest first).
-const shorts = [
-    { id: "short-01", title: "Short 01", cover: "", video: "", views: "", date: "", latest: true, popular: false },
-    { id: "short-02", title: "Short 02", cover: "", video: "", views: "", date: "", latest: true, popular: false },
-    { id: "short-03", title: "Short 03", cover: "", video: "", views: "", date: "", latest: true, popular: false },
-    { id: "short-04", title: "Short 04", cover: "", video: "", views: "", date: "", latest: true, popular: false },
-    { id: "short-05", title: "Short 05", cover: "", video: "", views: "", date: "", latest: true, popular: false },
-    { id: "short-06", title: "Short 06", cover: "", video: "", views: "", date: "", latest: true, popular: false },
-    { id: "short-07", title: "Short 07", cover: "", video: "", views: "", date: "", latest: true, popular: false },
-    { id: "short-08", title: "Short 08", cover: "", video: "", views: "", date: "", latest: true, popular: false },
-    { id: "short-09", title: "Short 09", cover: "", video: "", views: "", date: "", latest: true, popular: false },
-    { id: "short-10", title: "Short 10", cover: "", video: "", views: "", date: "", latest: true, popular: false }
-].sort((first, second) => {
-    const dateOrder = (second.date || "").localeCompare(first.date || "");
-    return dateOrder || shortNumber(second) - shortNumber(first);
-});
-
 function shortNumber(short) {
     const titleNumber = /^Short\s+(\d+)$/i.exec(short.title);
     const idNumber = /^short-(\d+)$/i.exec(short.id);
@@ -25,14 +7,54 @@ function shortNumber(short) {
 const grid = document.querySelector("#shorts-grid");
 const catalogCount = document.querySelector("#shorts-count");
 const emptyMessage = document.querySelector("#shorts-empty");
+const favoritesPage = grid.hasAttribute("data-favorites");
+const favoritesKey = "chudogen-favorite-shorts";
 const loadMoreButton = document.querySelector("#load-more");
 const filterButtons = [...document.querySelectorAll(".shorts-filter")];
 const dialog = document.querySelector("#shorts-dialog");
 const player = document.querySelector(".shorts-player");
 const closeButton = document.querySelector(".shorts-dialog-close");
 const pageSize = 12;
+let shorts = [];
 let activeFilter = "all";
 let visibleCount = pageSize;
+let favorites = readFavorites();
+
+function readFavorites() {
+    try {
+        const ids = JSON.parse(localStorage.getItem(favoritesKey) || "[]");
+        return new Set(Array.isArray(ids) ? ids.filter(id => typeof id === "string") : []);
+    } catch {
+        return new Set();
+    }
+}
+
+function updateHeart(heart, id) {
+    const saved = favorites.has(id);
+    heart.setAttribute("aria-pressed", String(saved));
+    heart.title = saved ? "Remove from favorites" : "Add to favorites";
+}
+
+function changeFavorite(short, heart) {
+    const saved = favorites.has(short.id);
+    if (saved) favorites.delete(short.id);
+    else favorites.add(short.id);
+    try {
+        localStorage.setItem(favoritesKey, JSON.stringify([...favorites]));
+    } catch {
+        // Keep the controls usable for the current page when storage is unavailable.
+    }
+
+    if (favoritesPage) {
+        const hearts = [...grid.querySelectorAll(".short-card__favorite")];
+        const next = hearts[hearts.indexOf(heart) + 1] || hearts[hearts.indexOf(heart) - 1];
+        heart.closest(".short-card").remove();
+        emptyMessage.hidden = grid.childElementCount > 0;
+        (next || emptyMessage.querySelector("a")).focus();
+    } else {
+        updateHeart(heart, short.id);
+    }
+}
 
 function matchingShorts() {
     if (activeFilter === "latest") return shorts.filter((short) => short.latest);
@@ -43,23 +65,19 @@ function matchingShorts() {
 function makeCard(short) {
     const card = document.createElement("article");
     card.className = "short-card";
+    card.dataset.shortId = short.id;
     const button = document.createElement("button");
     button.className = "short-card__open";
     button.type = "button";
     button.setAttribute("aria-label", `Play ${short.title}`);
 
-    if (short.cover) {
-        const cover = document.createElement("img");
-        cover.className = "short-card__art short-card__image";
-        cover.loading = "lazy";
-        cover.src = short.cover;
-        cover.alt = "";
-        button.append(cover);
-    } else {
-        const art = document.createElement("span");
-        art.className = "short-card__art";
-        button.append(art);
-    }
+    const cover = document.createElement("img");
+    cover.className = "short-card__art short-card__image";
+    cover.loading = "lazy";
+    cover.alt = "";
+    cover.addEventListener("error", () => cover.remove(), { once: true });
+    cover.src = short.cover;
+    button.append(cover);
 
     const playIcon = document.createElement("span");
     playIcon.className = "short-card__play";
@@ -67,6 +85,14 @@ function makeCard(short) {
     playIcon.textContent = "▶";
     button.append(playIcon);
     button.addEventListener("click", () => openShort(short));
+
+    const heart = document.createElement("button");
+    heart.className = "short-card__favorite";
+    heart.type = "button";
+    heart.setAttribute("aria-label", favoritesPage ? `Remove ${short.title} from favorites` : `Favorite ${short.title}`);
+    heart.innerHTML = '<svg class="universe-icon" aria-hidden="true"><use href="#icon-support"/></svg>';
+    updateHeart(heart, short.id);
+    heart.addEventListener("click", () => changeFavorite(short, heart));
 
     const details = document.createElement("div");
     details.className = "short-card__details";
@@ -76,16 +102,23 @@ function makeCard(short) {
     const meta = document.createElement("div");
     meta.className = "short-card__meta";
     const views = document.createElement("span");
-    views.textContent = short.views;
+    views.textContent = formatShortViews(short.views);
     const date = document.createElement("span");
-    date.textContent = short.date;
+    date.textContent = short.date || "";
     meta.append(views, date);
     details.append(title, meta);
-    card.append(button, details);
+    card.append(button, heart, details);
     return card;
 }
 
 function render() {
+    if (favoritesPage) {
+        const saved = shorts.filter(short => favorites.has(short.id));
+        grid.replaceChildren(...saved.map(makeCard));
+        emptyMessage.hidden = saved.length > 0;
+        return;
+    }
+
     const result = matchingShorts();
     grid.append(...result.slice(grid.childElementCount, visibleCount).map(makeCard));
     emptyMessage.hidden = result.length > 0;
@@ -94,19 +127,39 @@ function render() {
 
 function openShort(short) {
     if (!short.video) return;
-    player.src = short.video;
     dialog.showModal();
+    player.src = short.video;
     player.play().catch(() => {});
 }
 
 function closeShort() {
+    if (!player.hasAttribute("src")) return;
     player.pause();
     player.removeAttribute("src");
     player.load();
     if (dialog.open) dialog.close();
 }
 
-if (grid) {
+function refreshFavorites() {
+    favorites = readFavorites();
+    if (favoritesPage) render();
+    else for (const heart of grid.querySelectorAll(".short-card__favorite")) {
+        updateHeart(heart, heart.closest(".short-card").dataset.shortId);
+    }
+}
+
+window.addEventListener("storage", event => {
+    if (event.key === favoritesKey || event.key === null) refreshFavorites();
+});
+window.addEventListener("pageshow", event => {
+    if (event.persisted) refreshFavorites();
+});
+
+shortsCatalog.then(entries => {
+    shorts = entries.sort((first, second) => {
+        const dateOrder = (second.date || "").localeCompare(first.date || "");
+        return dateOrder || shortNumber(second) - shortNumber(first);
+    });
     filterButtons.forEach((button) => {
         button.addEventListener("click", () => {
             activeFilter = button.dataset.filter;
@@ -121,7 +174,7 @@ if (grid) {
         });
     });
 
-    loadMoreButton.addEventListener("click", () => {
+    loadMoreButton?.addEventListener("click", () => {
         visibleCount += pageSize;
         render();
     });
@@ -130,10 +183,9 @@ if (grid) {
     dialog.addEventListener("click", (event) => {
         if (event.target === dialog) closeShort();
     });
-    dialog.addEventListener("cancel", () => {
-        closeShort();
-    });
+    dialog.addEventListener("cancel", closeShort);
+    dialog.addEventListener("close", closeShort);
 
-    catalogCount.textContent = shorts.length;
+    if (catalogCount) catalogCount.textContent = shorts.length;
     render();
-}
+});

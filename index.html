@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Chudogen Lab</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/adaptive.css">
@@ -11,13 +11,18 @@
     <link rel="stylesheet" href="css/living-universe/environment.css">
     <link rel="stylesheet" href="css/living-universe/globe.css">
     <link rel="stylesheet" href="css/living-universe/shorts-carousel.css">
-    <script src="scripts/shorts.js" defer></script>
+    <link rel="stylesheet" href="css/living-universe/responsive.css">
+    <script src="scripts/living-universe/motion.js" defer></script>
+    <script src="scripts/shorts-catalog.js" defer></script>
     <script src="scripts/living-universe/home.js" defer></script>
     <script src="scripts/living-universe/shorts-carousel.js" defer></script>
     <script src="scripts/living-universe/transport.js" defer></script>
     <script src="scripts/living-universe/environment.js" defer></script>
     <script src="scripts/living-universe/globe-map.js" defer></script>
     <script src="scripts/living-universe/globe.js" defer></script>
+    <link rel="stylesheet" href="css/living-universe/header.css">
+    <link rel="stylesheet" href="css/living-universe/account.css">
+    <script src="scripts/living-universe/account.js?v=supabase-auth-1" defer></script>
 </head>
 <body class="universe-home">
     <svg class="universe-icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -51,7 +56,10 @@
             <img class="universe-logo__mark" src="images/living-universe/logo/chudogen-logo.png" width="1536" height="1024" alt="">
             <span class="universe-logo__wordmark" aria-hidden="true"><span>CHUDOGEN</span><span>LAB</span></span>
         </a>
-        <nav class="universe-nav" aria-label="Main navigation">
+        <button class="universe-menu-toggle" type="button" aria-controls="universe-navigation" aria-expanded="false" aria-label="Menu" data-aria-label="menu">
+            <svg class="universe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <nav class="universe-nav" id="universe-navigation" aria-label="Main navigation">
             <a href="index.html" aria-current="page"><svg class="universe-icon" aria-hidden="true"><use href="#icon-home"/></svg><span data-label="home">Home</span></a>
             <a href="shorts.html"><svg class="universe-icon" aria-hidden="true"><use href="#icon-shorts"/></svg><span data-label="shorts">Shorts</span></a>
             <a href="characters.html"><svg class="universe-icon" aria-hidden="true"><use href="#icon-characters"/></svg><span data-label="characters">Characters</span></a>
@@ -59,11 +67,17 @@
             <a href="shop.html"><svg class="universe-icon" aria-hidden="true"><use href="#icon-shop"/></svg><span data-label="shop">Shop</span></a>
             <a href="work-with-us.html"><svg class="universe-icon" aria-hidden="true"><use href="#icon-work"/></svg><span data-label="work">Work with us</span></a>
             <a href="contact.html"><svg class="universe-icon" aria-hidden="true"><use href="#icon-contact"/></svg><span data-label="contact">Contact</span></a>
+            <div class="universe-mobile-socials"></div>
         </nav>
         <div class="universe-controls">
-            <a class="universe-social" href="https://www.instagram.com/" aria-label="Instagram"><img src="images/Instagram.png" alt="" width="24" height="24"></a>
-            <a class="universe-social" href="https://www.youtube.com/@ChudogenLabOfficial" aria-label="YouTube"><img src="images/YouTube.png" alt="" width="30" height="24"></a>
-            <a class="universe-social universe-support" href="support.html" aria-label="Support the Lab" data-aria-label="support" title="Support the Lab"><svg class="universe-icon" aria-hidden="true"><use href="#icon-support"/></svg></a>
+            <a class="universe-social header-social-network" href="https://www.instagram.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/Instagram.png" alt="" width="24" height="24"></a>
+            <a class="universe-social header-social-network" href="https://www.facebook.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="images/social/facebook.svg" alt="" width="24" height="24"></a>
+            <a class="universe-social header-social-network" href="https://www.youtube.com/@ChudogenLabOfficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/YouTube.png" alt="" width="24" height="24"></a>
+            <a class="universe-social header-social-network" href="https://www.tiktok.com/@chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="images/social/tiktok.svg" alt="" width="24" height="24"></a>
+            <a class="universe-social universe-support" href="support.html" aria-label="Favorites" data-aria-label="favorites" title="Favorites"><svg class="universe-icon" aria-hidden="true"><use href="#icon-support"/></svg></a>
+            <button class="universe-account" id="universe-account" type="button" aria-label="Account" data-aria-label="account" aria-haspopup="dialog" aria-controls="account-dialog">
+                <svg class="universe-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+            </button>
             <select id="universe-language" aria-label="Language">
                 <option value="en">EN</option>
                 <option value="ru">RU</option>
@@ -124,7 +138,7 @@
                 </a>
             </nav>
             <section class="universe-recent" aria-labelledby="universe-recent-title">
-                <h2 id="universe-recent-title" data-label="recent">Latest Shorts</h2>
+                <h2 id="universe-recent-title" data-label="recent">Trending Shorts</h2>
                 <button class="universe-carousel-arrow" type="button" data-carousel-direction="-1" data-aria-label="previous" aria-label="Previous Shorts" aria-controls="universe-carousel" hidden><svg class="universe-icon" aria-hidden="true"><use href="#icon-previous"/></svg></button>
                 <div class="universe-carousel" id="universe-carousel" role="group" aria-labelledby="universe-recent-title" tabindex="0" hidden></div>
                 <button class="universe-carousel-arrow" type="button" data-carousel-direction="1" data-aria-label="next" aria-label="Next Shorts" aria-controls="universe-carousel" hidden><svg class="universe-icon" aria-hidden="true"><use href="#icon-next"/></svg></button>

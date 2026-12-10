@@ -2,6 +2,7 @@
     const globe = document.querySelector(".universe-globe");
     const canvas = globe.querySelector("canvas");
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = matchMedia("(max-width: 800px), (max-width: 1024px) and (max-height: 460px)");
     const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: false, antialias: false });
     if (!gl || typeof earthLandTexture === "undefined") return;
 
@@ -162,7 +163,7 @@
         if (!active) return;
         const { width, height } = globe.getBoundingClientRect();
         if (!width || !height) return;
-        const density = Math.min(devicePixelRatio, 1.6, 780 / width);
+        const density = Math.min(devicePixelRatio, mobile.matches ? 1 : 1.6, 780 / width);
         canvas.width = Math.ceil(width * density);
         canvas.height = Math.ceil(height * density);
         gl.viewport(0, 0, canvas.width, canvas.height);
@@ -171,7 +172,7 @@
     }
 
     function tick(now) {
-        if (last === null || now - last >= 30) {
+        if (last === null || now - last >= (mobile.matches ? 49 : 30)) {
             if (last !== null) clock += (now - last) / 1000;
             last = now;
             draw();
@@ -180,7 +181,8 @@
     }
 
     function updatePlayback() {
-        const run = active && !document.hidden && !reducedMotion.matches && document.body.dataset.motion === "on";
+        const run = active && !document.hidden && !reducedMotion.matches
+            && document.body.dataset.motion === "on" && document.body.dataset.stageVisible !== "false";
         if (run && frame === null) {
             frame = requestAnimationFrame(tick);
         } else if (!run && frame !== null) {
@@ -215,7 +217,7 @@
     });
     canvas.addEventListener("webglcontextrestored", initialize);
     new ResizeObserver(resize).observe(globe);
-    new MutationObserver(updatePlayback).observe(document.body, { attributeFilter: ["data-motion"] });
+    new MutationObserver(updatePlayback).observe(document.body, { attributeFilter: ["data-motion", "data-stage-visible"] });
     reducedMotion.addEventListener("change", updatePlayback);
     document.addEventListener("visibilitychange", updatePlayback);
 })();

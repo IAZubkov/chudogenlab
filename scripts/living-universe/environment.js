@@ -5,7 +5,7 @@
 
     const city = canvas.parentElement;
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    const mobile = matchMedia("(max-width: 800px)");
+    const mobile = matchMedia("(max-width: 800px), (max-width: 1024px) and (max-height: 460px)");
     // Effect coordinates follow the same centered cover crop as the city CSS.
     const sceneWidth = 850;
     const sceneHeight = sceneWidth * 945 / 1665;
@@ -173,7 +173,9 @@
             context.fillStyle = i % 2 ? `rgba(219, 112, 255, ${alpha})` : `rgba(111, 221, 255, ${alpha})`;
             context.fillRect(x, y, width, height);
         });
-        for (const reflection of reflections) {
+        const reflectionStep = mobile.matches ? 2 : 1;
+        for (let i = 0; i < reflections.length; i += reflectionStep) {
+            const reflection = reflections[i];
             const { x, y, w, period, color } = reflection;
             if (!inView(x - 6, y, w + 12, 4)) continue;
             const shift = wave(time, period, x) * 6;
@@ -287,7 +289,7 @@
         const scale = Math.max(width / sceneWidth, height / sceneHeight);
         const offsetX = (width - sceneWidth * scale) / 2;
         const offsetY = (height - sceneHeight * scale) / 2;
-        const ratio = Math.min(devicePixelRatio, 1.5, Math.sqrt(1600000 / (width * height)));
+        const ratio = Math.min(devicePixelRatio, mobile.matches ? 1 : 1.5, Math.sqrt(1600000 / (width * height)));
         canvas.width = Math.ceil(width * ratio);
         canvas.height = Math.ceil(height * ratio);
         view = {
@@ -299,7 +301,7 @@
     }
 
     function tick(now) {
-        const delay = mobile.matches ? 1000 / 24 : 1000 / 30;
+        const delay = mobile.matches ? 1000 / 18 : 1000 / 30;
         if (lastTime === null || now - lastTime >= delay - 1) {
             if (lastTime !== null) {
                 const seconds = (now - lastTime) / 1000;
@@ -314,7 +316,7 @@
 
     function updatePlayback() {
         const animated = document.body.dataset.motion === "on" && !reduceMotion.matches;
-        if (animated && !document.hidden) {
+        if (animated && !document.hidden && document.body.dataset.stageVisible !== "false") {
             if (frame === null) frame = requestAnimationFrame(tick);
             return;
         }
@@ -326,7 +328,7 @@
 
     resize();
     new ResizeObserver(resize).observe(city);
-    new MutationObserver(updatePlayback).observe(document.body, { attributeFilter: ["data-motion"] });
+    new MutationObserver(updatePlayback).observe(document.body, { attributeFilter: ["data-motion", "data-stage-visible"] });
     reduceMotion.addEventListener("change", updatePlayback);
     document.addEventListener("visibilitychange", updatePlayback);
     updatePlayback();

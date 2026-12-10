@@ -1,5 +1,5 @@
 .universe-hero .universe-transport {
-    inset-inline: calc(-1 * var(--universe-inset));
+    inset-inline: calc(-1 * var(--universe-left)) calc(-1 * var(--universe-right));
     overflow: hidden;
 }
 

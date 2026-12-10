@@ -1,10 +1,9 @@
 const mediaKit = {
     image: "images/media-kit.webp",
-    updated: "2026-12-01",
     metrics: [
-        { label: "Views in the Last 30 Days", value: 2177339, growth: 55.6 },
+        { label: "Views in the Last 30 Days", value: projectStats.views },
         { label: "Unique Viewers", value: 780932, growth: 36.3 },
-        { label: "Followers", value: 1751, growth: 23.3 },
+        { label: "Followers", value: projectStats.followers },
         { label: "Audience Ages 18–44", value: 81.8, percentage: true },
     ],
     countries: [
@@ -32,9 +31,11 @@ const growthPercent = new Intl.NumberFormat("en-US", {
     signDisplay: "exceptZero", minimumFractionDigits: 1, maximumFractionDigits: 1,
 });
 
-kitDate.dateTime = mediaKit.updated;
+kitDate.dateTime = projectStats.updated;
 kitDate.textContent = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" })
-    .format(new Date(mediaKit.updated));
+    .format(new Date(projectStats.updated));
+document.querySelector("#project-shorts").textContent = projectStats.animatedShorts;
+document.querySelector("#project-characters").textContent = compactNumber.format(projectStats.characters);
 kitPreview.src = mediaKit.image;
 kitDownload.href = mediaKit.image;
 

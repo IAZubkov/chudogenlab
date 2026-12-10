@@ -1,0 +1,124 @@
+.favorites-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    min-height: 100svh;
+    height: auto;
+    overflow-x: clip;
+    isolation: isolate;
+    background: #111431;
+    color: #f4f7ff;
+}
+
+.favorites-page::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: max(100svh, 640px);
+    background:
+        linear-gradient(180deg, #11143120, #11143197 64%, #111431),
+        url("../../images/living-universe/backgrounds/characters-hall.png") center top / cover no-repeat;
+}
+
+.favorites-main {
+    width: min(100%, 1200px);
+    margin-inline: auto;
+    padding: clamp(30px, 7vw, 104px) clamp(14px, 4vw, 42px) clamp(38px, 6vw, 76px);
+    text-align: center;
+}
+
+.favorites-main h1 {
+    margin: 0;
+    background: linear-gradient(#fff 12%, #9db9e9 48%, #eaf7ff 70%, #aba9e9);
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 10px #74dfff7a);
+    font: 900 clamp(26px, 6.2vw, 82px)/1.12 "Orbitron", sans-serif;
+    letter-spacing: -.035em;
+    text-transform: uppercase;
+}
+
+.favorites-subtitle {
+    margin: 12px auto clamp(25px, 5vw, 54px);
+    color: #eaf5ff;
+    font: 800 clamp(.9rem, 2.2vw, 1.22rem)/1.4 "Nunito", sans-serif;
+    text-shadow: 0 1px 5px #090a25, 0 0 12px #090a25;
+}
+
+.favorites-empty {
+    display: grid;
+    justify-items: center;
+    gap: 15px;
+    width: min(100%, 490px);
+    margin-inline: auto;
+    padding: clamp(24px, 5vw, 46px) 15px;
+    border: 1px solid #a6e9ff;
+    border-bottom-color: #c594ff;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #192a57ee, #271c47ed);
+    box-shadow: inset 0 0 23px #ab8fff3b, 0 0 25px #a46bff65, 0 0 12px #79d9ff4f;
+}
+.favorites-empty[hidden] { display: none; }
+
+.favorites-empty > .universe-icon {
+    color: #c8ff76;
+    font-size: clamp(26px, 6vw, 43px);
+    filter: drop-shadow(0 0 7px #b8ff5780);
+}
+
+.favorites-empty h2 {
+    margin: 0;
+    font: 900 clamp(1.05rem, 3vw, 1.55rem)/1.2 "Nunito", sans-serif;
+}
+
+.favorites-explore {
+    display: inline-grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 5px 17px;
+    border: 1px solid #e7ffaf;
+    border-radius: 999px;
+    background: linear-gradient(#e7ff99, #bcf243 63%, #a1d33c);
+    color: #1a260f;
+    box-shadow: 0 0 11px #d4ff6299;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.favorites-explore:is(:hover, :focus-visible) { box-shadow: 0 0 18px #d4ff62; }
+.favorites-explore:focus-visible,
+.favorites-grid button:focus-visible { outline: 2px solid #e0ff9d; outline-offset: 3px; }
+
+.favorites-grid.shorts-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(12px, 2vw, 25px);
+    width: 100%;
+}
+
+.favorites-grid .short-card {
+    flex: 0 0 min(calc((100% - 12px) / 2), clamp(130px, 15vw, 175px));
+    width: auto;
+}
+
+.favorites-grid .short-card__open {
+    border-color: #a1eaff;
+    border-bottom-color: #ca9cff;
+    background: #222449;
+    box-shadow: 0 0 9px #88e6ff79, 0 0 15px #ad71ff73;
+}
+
+.favorites-grid .short-card__meta { justify-content: center; }
+.favorites-page .footer { position: static; padding: 12px 14px 22px; }
+.favorites-page .footer__copy { color: #dce5ff; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .favorites-page[data-motion="on"] .favorites-empty > .universe-icon {
+        animation: favorites-glow 3s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes favorites-glow {
+    from { filter: drop-shadow(0 0 4px #b8ff5775); }
+    to { filter: drop-shadow(0 0 14px #d5ff64); }
+}

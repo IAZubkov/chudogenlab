@@ -51,15 +51,8 @@
         margin-left: auto;
         margin-right: 12px;
         order: 2;
-        gap: 10px;
-    }
-
-    .header__social-link img,
-    .header__social-link[aria-label="Instagram"] img,
-    .header__social-link[aria-label="YouTube"] img {
-        height: 28px;
-        max-height: 28px;
-        width: auto;
+        gap: 8px;
+        --header-social-icon: clamp(21px, 5vw, 25px);
     }
 
     .header__toggle {

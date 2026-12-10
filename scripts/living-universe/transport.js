@@ -2,7 +2,7 @@
     const sky = document.querySelector(".universe-transport");
     const interfaceBlock = document.querySelector(".universe-hero__copy");
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    const compact = matchMedia("(max-width: 800px)");
+    const compact = matchMedia("(max-width: 1024px)");
     const random = (min, max) => min + Math.random() * (max - min);
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
     const mix = (from, to, amount) => from + (to - from) * amount;
@@ -58,6 +58,7 @@
     function readBounds() {
         const area = sky.getBoundingClientRect();
         const copy = interfaceBlock.getBoundingClientRect();
+        const castY = document.querySelector(".universe-cast").getBoundingClientRect().top - area.top;
         bounds = {
             width: area.width,
             height: area.height,
@@ -65,6 +66,7 @@
             copyRight: copy.right - area.left,
             copyTop: copy.top - area.top,
             safeCopyY: copy.bottom - area.top + 28,
+            skyHeight: compact.matches ? Math.min(area.height * .61, castY - 12) : area.height * .54,
         };
     }
 
@@ -107,7 +109,7 @@
         const x = (flight.reverse ? 1 - routeX : routeX) * bounds.width;
         const spriteWidth = clamp(bounds.width * .068, 37, 120);
         const verticalMargin = spriteWidth * .32;
-        const y = Math.max(verticalMargin, Math.min(bounds.height * .54, 240) * clamp(altitude + flight.altitudeOffset, .08, .94));
+        const y = Math.max(verticalMargin, Math.min(bounds.skyHeight, 240) * clamp(altitude + flight.altitudeOffset, .08, .94));
         const guard = spriteWidth * .55;
         const distance = Math.max(bounds.copyLeft - x, x - bounds.copyRight, 0);
         const clearance = smooth(clamp((distance - guard) / guard, 0, 1));
@@ -157,7 +159,7 @@
 
     function updatePlayback() {
         const motionEnabled = document.body.dataset.motion === "on" && !reducedMotion.matches;
-        const running = motionEnabled && !document.hidden;
+        const running = motionEnabled && !document.hidden && document.body.dataset.stageVisible !== "false";
         sky.classList.toggle("is-running", running);
         if (running && frame === null) {
             frame = requestAnimationFrame(tick);
@@ -173,7 +175,7 @@
         startFlight(vehicles[1], .77);
         render(vehicles[1]);
     }
-    new MutationObserver(updatePlayback).observe(document.body, { attributeFilter: ["data-motion"] });
+    new MutationObserver(updatePlayback).observe(document.body, { attributeFilter: ["data-motion", "data-stage-visible"] });
     const geometryObserver = new ResizeObserver(() => {
         readBounds();
         vehicles.filter(vehicle => vehicle.flight).forEach(render);

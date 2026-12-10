@@ -1,5 +1,4 @@
 .universe-globe {
-    --globe-diameter: calc(var(--city-cover-width) * .244);
     position: absolute;
     left: var(--globe-x);
     top: var(--globe-y);
