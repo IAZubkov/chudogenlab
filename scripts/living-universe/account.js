@@ -4,10 +4,12 @@
 
     const SUPABASE_URL = "https://fxktfpiatvjvhixquze.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_HabXxeRf2lfCssk2UjF9ig_WuDwGM6H";
+    const SUPABASE_AUTH_ENABLED = false;
     const STORAGE_CHOICE = "chudogen.auth.remember";
     const copy = {
         title: ["Your Account", "Личный кабинет"],
         ready: ["Sign in or create an account to continue.", "Войдите или создайте аккаунт, чтобы продолжить."],
+        paused: ["Account access is temporarily unavailable. Sign-in, registration, and password reset are disabled for this release.", "Доступ к аккаунту временно недоступен. Вход, регистрация и сброс пароля отключены для этой публикации."],
         loading: ["Connecting securely…", "Безопасное подключение…"],
         sdkError: ["Secure sign-in could not load. Check your connection and try again.", "Не удалось загрузить безопасный вход. Проверьте соединение и попробуйте ещё раз."],
         signIn: ["Sign In", "Войти"], register: ["Create Account", "Создать аккаунт"],
@@ -264,6 +266,37 @@
             busy = false;
             form.querySelectorAll('button[type="submit"], [data-account-signout]').forEach(button => { button.disabled = false; });
         }
+    }
+
+    if (!SUPABASE_AUTH_ENABLED) {
+        status.dataset.accountText = "paused";
+        forms.forEach(form => form.querySelectorAll("input, button").forEach(control => { control.disabled = true; }));
+        tabs.forEach(tab => tab.addEventListener("click", () => {
+            showForm(tab === tabs[0] ? signInForm : registerForm, false);
+            status.dataset.accountText = "paused";
+            translate();
+        }));
+        trigger.addEventListener("click", () => {
+            if (dialog.open) return;
+            translate();
+            dialog.showModal();
+        });
+        close.addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", event => {
+            if (event.target !== dialog) return;
+            const rect = dialog.getBoundingClientRect();
+            if (event.clientX < rect.left || event.clientX >= rect.right || event.clientY < rect.top || event.clientY >= rect.bottom) dialog.close();
+        });
+        dialog.addEventListener("close", () => {
+            forms.forEach(form => form.reset());
+            auth.hidden = false;
+            profile.hidden = true;
+            showForm(signInForm, false);
+            trigger.focus();
+        });
+        new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+        translate();
+        return;
     }
 
     new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
