@@ -3,17 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="preload" as="image" href="images/living-universe/backgrounds/characters-hall.webp" fetchpriority="high">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
     <title>Characters | Chudogen Lab</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/living-universe/home.css">
     <link rel="stylesheet" href="css/living-universe/responsive.css">
     <link rel="stylesheet" href="css/characters.css">
-    <script src="scripts/living-universe/motion.js" defer></script>
+    <script src="scripts/living-universe/i18n.js?v=i18n-final-audit-20261212" defer></script>
+    <script src="scripts/living-universe/motion.js?v=unified-body-state-20261212" defer></script>
     <script src="scripts/living-universe/home.js" defer></script>
-    <script src="scripts/characters.js" defer></script>
+    <script src="scripts/characters.js?v=es-es-character-profiles-20261212" defer></script>
     <link rel="stylesheet" href="css/living-universe/header.css">
+    <link rel="stylesheet" href="css/living-universe/i18n.css?v=i18n-final-audit-20261212">
     <link rel="stylesheet" href="css/living-universe/account.css">
-    <script src="scripts/living-universe/account.js?v=auth-disabled-release-1" defer></script>
+    <script src="scripts/living-universe/account.js?v=localized-ui-20261212" defer></script>
 </head>
 <body class="universe-home characters-page">
     <svg class="universe-icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -30,7 +34,7 @@
 
     <header class="universe-header">
         <a class="universe-logo" href="index.html" aria-label="Chudogen Lab Home">
-            <img class="universe-logo__mark" src="images/living-universe/logo/chudogen-logo.png" width="1536" height="1024" alt="">
+            <img class="universe-logo__mark" src="images/living-universe/logo/chudogen-logo-header.png" width="256" height="170" alt="">
             <span class="universe-logo__wordmark" aria-hidden="true"><span>CHUDOGEN</span><span>LAB</span></span>
         </a>
         <button class="universe-menu-toggle" type="button" aria-controls="universe-navigation" aria-expanded="false" aria-label="Menu" data-aria-label="menu">
@@ -49,15 +53,14 @@
         <div class="universe-controls">
             <a class="universe-social header-social-network" href="https://www.instagram.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/Instagram.png" alt="" width="24" height="24"></a>
             <a class="universe-social header-social-network" href="https://www.facebook.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="images/social/facebook.svg" alt="" width="24" height="24"></a>
-            <a class="universe-social header-social-network" href="https://www.youtube.com/@ChudogenLabOfficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/YouTube.png" alt="" width="24" height="24"></a>
+            <a class="universe-social header-social-network" href="https://www.youtube.com/@ChudogenLab" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/YouTube.png" alt="" width="24" height="24"></a>
             <a class="universe-social header-social-network" href="https://www.tiktok.com/@chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="images/social/tiktok.svg" alt="" width="24" height="24"></a>
             <a class="universe-social universe-support" href="support.html" aria-label="Favorites" data-aria-label="favorites" title="Favorites"><svg class="universe-icon" aria-hidden="true"><use href="#icon-support"/></svg></a>
             <button class="universe-account" id="universe-account" type="button" aria-label="Account" data-aria-label="account" aria-haspopup="dialog" aria-controls="account-dialog">
                 <svg class="universe-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
             </button>
             <select id="universe-language" aria-label="Language">
-                <option value="en">EN</option>
-                <option value="ru">RU</option>
+                <option value="en">EN</option><option value="ru">RU</option><option value="hi">HI</option><option value="zh">ZH</option><option value="ar">AR</option><option value="de">DE</option><option value="fr">FR</option><option value="es">ES</option>
             </select>
             <button type="button" id="universe-motion" aria-pressed="true">Motion ON</button>
         </div>
@@ -74,7 +77,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Chudogen" data-image="images/characters/chudogen-referens.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/chudogen-referens.webp" alt="Chudogen">
+                    <img src="images/living-universe/characters/gallery/chudogen-referens.webp" alt="Chudogen" loading="lazy" decoding="async">
                 </span>
                 <h2>Chudogen</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -83,7 +86,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Bear" data-image="images/characters/bear.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/bear.webp" alt="Bear">
+                    <img src="images/living-universe/characters/gallery/bear.webp" alt="Bear" loading="lazy" decoding="async">
                 </span>
                 <h2>Bear</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -92,7 +95,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Boss Boar" data-image="images/characters/boss.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/boss.webp" alt="Boss Boar">
+                    <img src="images/living-universe/characters/gallery/boss.webp" alt="Boss Boar" loading="lazy" decoding="async">
                 </span>
                 <h2>Boss Boar</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -101,7 +104,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Chudogen&#x27;s Girl" data-image="images/characters/chudogen-girl.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/chudogen-girl.webp" alt="Chudogen&#x27;s Girl">
+                    <img src="images/living-universe/characters/gallery/chudogen-girl.webp" alt="Chudogen&#x27;s Girl" loading="lazy" decoding="async">
                 </span>
                 <h2>Chudogen&#x27;s Girl</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -110,7 +113,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Dentist" data-image="images/characters/dantist.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/dantist.webp" alt="Dentist" loading="lazy">
+                    <img src="images/living-universe/characters/gallery/dantist.webp" alt="Dentist" loading="lazy" decoding="async">
                 </span>
                 <h2>Dentist</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -119,7 +122,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Eagle" data-image="images/characters/eagle.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/eagle.webp" alt="Eagle" loading="lazy">
+                    <img src="images/living-universe/characters/gallery/eagle.webp" alt="Eagle" loading="lazy" decoding="async">
                 </span>
                 <h2>Eagle</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -128,7 +131,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Eagle Frien2" data-image="images/characters/eagle-frien2.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/eagle-frien2.webp" alt="Eagle Frien2" loading="lazy">
+                    <img src="images/living-universe/characters/gallery/eagle-frien2.webp" alt="Eagle Frien2" loading="lazy" decoding="async">
                 </span>
                 <h2>Eagle Friend</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -137,7 +140,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Punk Eagle" data-image="images/characters/eagle-friend2.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/eagle-friend2.webp" alt="Punk Eagle" loading="lazy">
+                    <img src="images/living-universe/characters/gallery/eagle-friend2.webp" alt="Punk Eagle" loading="lazy" decoding="async">
                 </span>
                 <h2>Punk Eagle</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -146,7 +149,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Eagle&#x27;s Girl" data-image="images/characters/eagle-girl.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/eagle-girl.webp" alt="Eagle&#x27;s Girl" loading="lazy">
+                    <img src="images/living-universe/characters/gallery/eagle-girl.webp" alt="Eagle&#x27;s Girl" loading="lazy" decoding="async">
                 </span>
                 <h2>Eagle&#x27;s Girl</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -155,7 +158,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Fitness Girl" data-image="images/characters/fit-girl.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/fit-girl.webp" alt="Fitness Girl" loading="lazy">
+                    <img src="images/living-universe/characters/gallery/fit-girl.webp" alt="Fitness Girl" loading="lazy" decoding="async">
                 </span>
                 <h2>Fitness Girl</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -164,7 +167,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Ghost" data-image="images/characters/ghost.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/ghost.webp" alt="Ghost" loading="lazy">
+                    <img src="images/living-universe/characters/gallery/ghost.webp" alt="Ghost" loading="lazy" decoding="async">
                 </span>
                 <h2>Ghost</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -173,7 +176,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Pigeon" data-image="images/characters/golub.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/golub.webp" alt="Pigeon" loading="lazy">
+                    <img src="images/living-universe/characters/gallery/golub.webp" alt="Pigeon" loading="lazy" decoding="async">
                 </span>
                 <h2>Pigeon</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -182,7 +185,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Gorilla" data-image="images/characters/gorila.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/gorila.webp" alt="Gorilla" loading="lazy">
+                    <img src="images/living-universe/characters/gallery/gorila.webp" alt="Gorilla" loading="lazy" decoding="async">
                 </span>
                 <h2>Gorilla</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -191,7 +194,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Optofolos" data-image="images/characters/optofolos.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/optofolos.webp" alt="Optofolos" loading="lazy">
+                    <img src="images/living-universe/characters/gallery/optofolos.webp" alt="Optofolos" loading="lazy" decoding="async">
                 </span>
                 <h2>Optofolos</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -200,7 +203,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Panda" data-image="images/characters/panda.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/panda.webp" alt="Panda" loading="lazy">
+                    <img src="images/living-universe/characters/gallery/panda.webp" alt="Panda" loading="lazy" decoding="async">
                 </span>
                 <h2>Panda</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>
@@ -209,7 +212,7 @@
             <button class="character-card" type="button" aria-haspopup="dialog" aria-controls="character-dialog"
                 data-name="Tiger" data-image="images/characters/tiger.webp">
                 <span class="character-card__stage">
-                    <img src="images/living-universe/characters/gallery/tiger.webp" alt="Tiger" loading="lazy">
+                    <img src="images/living-universe/characters/gallery/tiger.webp" alt="Tiger" loading="lazy" decoding="async">
                 </span>
                 <h2>Tiger</h2>
                 <span class="character-card__action">Meet the character <span aria-hidden="true">→</span></span>

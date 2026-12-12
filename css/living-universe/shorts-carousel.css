@@ -147,7 +147,7 @@
 .universe-home[data-motion="on"] .universe-cover__art {
     transition: transform .18s ease-out, box-shadow .18s ease-out;
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) {
     .universe-home[data-motion="on"] .universe-cover:hover .universe-cover__art {
         transform: translateY(-2px);
         box-shadow: 0 0 12px #92eaffc0, 0 0 17px #bd82ff90;

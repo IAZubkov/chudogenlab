@@ -150,23 +150,33 @@ function showProfile(index) {
     const key = source.split("/").pop().replace(/\.webp$/, "");
     const profile = Object.hasOwn(characterProfiles, key) ? characterProfiles[key] : null;
     const displayName = profile?.name || card.querySelector("h2")?.textContent || card.dataset.name || "Character";
+    const localize = (value, key = value) => value ? (window.ChudogenI18n?.translate(key) || value) : "";
+    const esTraitKeys = {
+        "eagle-girl": { Confident: "ES trait: Eagle’s Girl: Confident" },
+        "fit-girl": { Determined: "ES trait: Fitness Girl: Determined" },
+    };
 
     image.src = source;
     image.alt = displayName;
     name.textContent = displayName;
-    nickname.textContent = profile?.nickname || "";
+    nickname.textContent = localize(profile?.nickname);
     nickname.hidden = !nickname.textContent;
-    bio.textContent = profile?.bio || "Profile coming soon.";
+    bio.textContent = localize(profile?.bio || "Profile coming soon.");
     details.hidden = !profile;
     traits.replaceChildren(...(profile?.traits || []).map(trait => {
         const item = document.createElement("li");
-        item.textContent = trait;
+        const traitKey = window.ChudogenI18n?.getLanguage() === "es-ES" ? esTraitKeys[key]?.[trait] : null;
+        item.textContent = localize(trait, traitKey || trait);
         return item;
     }));
-    talent.textContent = profile?.talent || "";
-    quote.textContent = profile?.quote || "";
+    talent.textContent = localize(profile?.talent);
+    quote.textContent = localize(profile?.quote);
     dialog.scrollTop = 0;
 }
+
+document.addEventListener("chudogen:languagechange", () => {
+    if (dialog.open) showProfile(activeIndex);
+});
 
 cards.forEach((card, index) => {
     card.addEventListener("click", () => {

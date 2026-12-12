@@ -13,7 +13,7 @@
     background:
         linear-gradient(#0d102b12, #0d102b8c 70%, #0d102bd6),
         linear-gradient(#111430f5, transparent 16% 76%, #111430f5),
-        url("../images/living-universe/backgrounds/characters-hall.png");
+        url("../images/living-universe/backgrounds/characters-hall.webp");
     background-size: 100% 100%, 100% var(--hall-tile-height), auto var(--hall-tile-height);
     background-position: center top;
     background-repeat: no-repeat, repeat-y, repeat-y;
@@ -158,14 +158,12 @@
 .character-card:focus-visible { outline: 2px solid var(--universe-lime); outline-offset: 3px; }
 .character-card:is(:hover, :focus-visible) .character-card__action { color: var(--universe-lime); }
 
-@media (prefers-reduced-motion: no-preference) {
-    .characters-page[data-motion="on"] .character-card__stage::after {
-        animation: platform-glow 4s ease-in-out infinite alternate;
-    }
-
-    .characters-page[data-motion="on"] .character-card:nth-child(3n + 2) .character-card__stage::after { animation-delay: -1.4s; }
-    .characters-page[data-motion="on"] .character-card:nth-child(3n) .character-card__stage::after { animation-delay: -2.7s; }
+.characters-page[data-motion="on"] .character-card__stage::after {
+    animation: platform-glow 4s ease-in-out infinite alternate;
 }
+
+.characters-page[data-motion="on"] .character-card:nth-child(3n + 2) .character-card__stage::after { animation-delay: -1.4s; }
+.characters-page[data-motion="on"] .character-card:nth-child(3n) .character-card__stage::after { animation-delay: -2.7s; }
 
 @keyframes platform-glow {
     from { opacity: .64; }
@@ -352,6 +350,5 @@ html:has(.character-dialog[open]),
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .characters-page[data-motion="on"] .character-dialog[open] { animation: none; }
     .characters-page[data-motion="on"] :is(.character-dialog__nav button, .character-card__stage) { transition: none; }
 }

@@ -16,7 +16,7 @@
     height: max(100svh, 640px);
     background:
         linear-gradient(180deg, #11143120, #11143197 64%, #111431),
-        url("../../images/living-universe/backgrounds/characters-hall.png") center top / cover no-repeat;
+        url("../../images/living-universe/backgrounds/characters-hall.webp") center top / cover no-repeat;
 }
 
 .favorites-main {
@@ -112,10 +112,8 @@
 .favorites-page .footer { position: static; padding: 12px 14px 22px; }
 .favorites-page .footer__copy { color: #dce5ff; }
 
-@media (prefers-reduced-motion: no-preference) {
-    .favorites-page[data-motion="on"] .favorites-empty > .universe-icon {
-        animation: favorites-glow 3s ease-in-out infinite alternate;
-    }
+.favorites-page[data-motion="on"] .favorites-empty > .universe-icon {
+    animation: favorites-glow 3s ease-in-out infinite alternate;
 }
 
 @keyframes favorites-glow {

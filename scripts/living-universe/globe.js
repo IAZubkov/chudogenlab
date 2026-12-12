@@ -1,7 +1,6 @@
 (() => {
     const globe = document.querySelector(".universe-globe");
     const canvas = globe.querySelector("canvas");
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const mobile = matchMedia("(max-width: 800px), (max-width: 1024px) and (max-height: 460px)");
     const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: false, antialias: false });
     if (!gl || typeof earthLandTexture === "undefined") return;
@@ -181,7 +180,7 @@
     }
 
     function updatePlayback() {
-        const run = active && !document.hidden && !reducedMotion.matches
+        const run = active && !document.hidden
             && document.body.dataset.motion === "on" && document.body.dataset.stageVisible !== "false";
         if (run && frame === null) {
             frame = requestAnimationFrame(tick);
@@ -218,6 +217,5 @@
     canvas.addEventListener("webglcontextrestored", initialize);
     new ResizeObserver(resize).observe(globe);
     new MutationObserver(updatePlayback).observe(document.body, { attributeFilter: ["data-motion", "data-stage-visible"] });
-    reducedMotion.addEventListener("change", updatePlayback);
     document.addEventListener("visibilitychange", updatePlayback);
 })();

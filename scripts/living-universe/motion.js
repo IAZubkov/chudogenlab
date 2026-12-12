@@ -2,8 +2,6 @@ const universeMotion = (() => {
     const key = "universe-motion";
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const button = document.querySelector("#universe-motion");
-    const layers = [...document.querySelectorAll("[data-motion-layer]")];
-    const targets = layers.length ? layers : [document.body];
     let enabled;
 
     function readPreference() {
@@ -18,18 +16,16 @@ const universeMotion = (() => {
     function updateLabel() {
         if (!button) return;
         button.setAttribute("aria-pressed", String(enabled));
-        button.textContent = document.documentElement.lang === "ru"
-            ? (enabled ? "Анимация вкл." : "Анимация выкл.")
-            : (enabled ? "Motion ON" : "Motion OFF");
+        const source = enabled ? "Motion ON" : "Motion OFF";
+        button.textContent = window.ChudogenI18n?.translate(source) || source;
     }
 
     function apply(value) {
         enabled = value;
         const state = value ? "on" : "off";
-        for (const target of targets) {
-            if (target.dataset.motion !== state) target.dataset.motion = state;
-        }
+        if (document.body.dataset.motion !== state) document.body.dataset.motion = state;
         updateLabel();
+        document.dispatchEvent(new CustomEvent("chudogen:motionchange", { detail: { enabled } }));
     }
 
     function restorePreference() {

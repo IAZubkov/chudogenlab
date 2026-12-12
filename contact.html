@@ -3,16 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="preload" as="image" href="images/living-universe/backgrounds/contact-hall.webp" fetchpriority="high">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
     <title>Contact | Chudogen Lab</title>
     <meta name="description" content="Contact Chudogen Lab with questions, creative ideas, or brand partnership inquiries.">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/adaptive.css">
-    <link rel="stylesheet" href="css/contact.css">
-    <script src="scripts/living-universe/motion.js" defer></script>
-    <script src="scripts/contact.js" defer></script>
+    <link rel="stylesheet" href="css/contact.css?v=platform-static-glow-20261213-3">
+    <link rel="stylesheet" href="css/living-universe/glowing-platform.css?v=platform-static-glow-20261213-3">
+    <script src="scripts/living-universe/i18n.js?v=i18n-final-audit-20261212" defer></script>
+    <script src="scripts/living-universe/motion.js?v=unified-body-state-20261212" defer></script>
+    <script src="scripts/contact.js?v=living-contact-20261211-1" defer></script>
     <link rel="stylesheet" href="css/living-universe/header.css">
+    <link rel="stylesheet" href="css/living-universe/i18n.css?v=i18n-final-audit-20261212">
     <link rel="stylesheet" href="css/living-universe/account.css">
-    <script src="scripts/living-universe/account.js?v=auth-disabled-release-1" defer></script>
+    <script src="scripts/living-universe/account.js?v=localized-ui-20261212" defer></script>
     <script src="scripts/living-universe/home.js" defer></script>
 </head>
 <body class="contact-page">
@@ -28,7 +33,7 @@
     </svg>
     <header class="universe-header">
         <a class="universe-logo" href="index.html" aria-label="Chudogen Lab Home">
-            <img class="universe-logo__mark" src="images/living-universe/logo/chudogen-logo.png" width="1536" height="1024" alt="">
+            <img class="universe-logo__mark" src="images/living-universe/logo/chudogen-logo-header.png" width="256" height="170" alt="">
             <span class="universe-logo__wordmark" aria-hidden="true"><span>CHUDOGEN</span><span>LAB</span></span>
         </a>
         <button class="universe-menu-toggle" type="button" aria-controls="universe-navigation" aria-expanded="false" aria-label="Menu" data-aria-label="menu">
@@ -47,85 +52,116 @@
         <div class="universe-controls">
             <a class="universe-social header-social-network" href="https://www.instagram.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/Instagram.png" alt="" width="24" height="24"></a>
             <a class="universe-social header-social-network" href="https://www.facebook.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="images/social/facebook.svg" alt="" width="24" height="24"></a>
-            <a class="universe-social header-social-network" href="https://www.youtube.com/@ChudogenLabOfficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/YouTube.png" alt="" width="24" height="24"></a>
+            <a class="universe-social header-social-network" href="https://www.youtube.com/@ChudogenLab" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/YouTube.png" alt="" width="24" height="24"></a>
             <a class="universe-social header-social-network" href="https://www.tiktok.com/@chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="images/social/tiktok.svg" alt="" width="24" height="24"></a>
             <a class="universe-social universe-support" href="support.html" aria-label="Favorites" data-aria-label="favorites" title="Favorites"><svg class="universe-icon" aria-hidden="true"><use href="#icon-support"/></svg></a>
             <button class="universe-account" id="universe-account" type="button" aria-label="Account" data-aria-label="account" aria-haspopup="dialog" aria-controls="account-dialog">
                 <svg class="universe-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
             </button>
             <select id="universe-language" aria-label="Language">
-                <option value="en">EN</option>
-                <option value="ru">RU</option>
+                <option value="en">EN</option><option value="ru">RU</option><option value="hi">HI</option><option value="zh">ZH</option><option value="ar">AR</option><option value="de">DE</option><option value="fr">FR</option><option value="es">ES</option>
             </select>
             <button type="button" id="universe-motion" aria-pressed="true">Motion ON</button>
         </div>
     </header>
 
     <main class="contact-main">
-        <section class="contact-intro" aria-labelledby="contact-title">
-            <h1 id="contact-title">Let's Get in Touch.</h1>
-            <p>Have an idea, a question, or a little chaos to share? We'd love to hear from you.</p>
+        <section class="contact-hero" aria-labelledby="contact-title">
+            <div class="contact-hero__copy">
+                <p class="contact-kicker">GET IN TOUCH</p>
+                <h1 id="contact-title">CONTACT <span class="contact-title__accent">CHUDOGEN</span> <span class="contact-title__light">LAB</span></h1>
+                <p class="contact-hero__subtitle">Brands, fans and partners — let's connect and create something extraordinary.</p>
+            </div>
+
+            <div class="contact-hero__visual" aria-label="Chudogen welcoming visitors to the communication center">
+                <div class="contact-platform glow-platform" aria-hidden="true"><span class="glow-platform__pulse"></span><span class="glow-platform__base"></span></div>
+                <span class="contact-holo contact-holo--mail" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="5"/><path d="m7 14 17 13 17-13"/></svg></span>
+                <span class="contact-holo contact-holo--message" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 9h32v24H23l-10 8v-8H8z"/><path d="M16 19h16m-16 7h11"/></svg></span>
+                <span class="contact-holo contact-holo--globe" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 8 12 8 18s-2 12-8 18c-6-6-8-12-8-18s2-12 8-18z"/></svg></span>
+                <img class="contact-hero__character" src="images/living-universe/characters/chudogen-contact.webp" width="1086" height="1448" alt="Chudogen welcoming visitors" loading="eager" decoding="async" fetchpriority="high">
+            </div>
+
+            <div class="contact-channels" aria-label="Contact Chudogen Lab">
+                <a class="contact-channel contact-channel--email" href="mailto:chudogenlab@gmail.com">
+                    <span class="contact-channel__icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="10" width="38" height="28" rx="5"/><path d="m7 14 17 13 17-13"/></svg></span>
+                    <span class="contact-channel__copy"><span>Email</span><strong>chudogenlab@gmail.com</strong></span>
+                </a>
+                <a class="contact-channel contact-channel--instagram" href="https://www.instagram.com/chudogenlab" target="_blank" rel="noopener noreferrer">
+                    <span class="contact-channel__icon"><img src="images/Instagram.png" width="42" height="41" alt=""></span>
+                    <span class="contact-channel__copy"><span>Instagram</span><strong>@chudogenlab</strong></span>
+                </a>
+                <a class="contact-channel contact-channel--facebook" href="https://www.facebook.com/chudogenlab" target="_blank" rel="noopener noreferrer">
+                    <span class="contact-channel__icon"><img src="images/social/facebook.svg" width="42" height="42" alt=""></span>
+                    <span class="contact-channel__copy"><span>Facebook</span><strong>Chudogen Lab</strong></span>
+                </a>
+                <a class="contact-channel contact-channel--youtube" href="https://www.youtube.com/@ChudogenLab" target="_blank" rel="noopener noreferrer">
+                    <span class="contact-channel__icon"><img src="images/YouTube.png" width="44" height="31" alt=""></span>
+                    <span class="contact-channel__copy"><span>YouTube</span><strong>@ChudogenLab</strong></span>
+                </a>
+                <a class="contact-channel contact-channel--tiktok" href="https://www.tiktok.com/@chudogenlab" target="_blank" rel="noopener noreferrer">
+                    <span class="contact-channel__icon"><img src="images/social/tiktok.svg" width="42" height="42" alt=""></span>
+                    <span class="contact-channel__copy"><span>TikTok</span><strong>@chudogenlab</strong></span>
+                </a>
+            </div>
         </section>
 
-        <div class="contact-layout">
-            <section class="contact-form-panel" aria-labelledby="contact-form-title">
-                <h2 id="contact-form-title">Write to the Lab</h2>
-                <p id="contact-form-note">This form opens a draft in your email app for you to review and send.</p>
+        <section class="contact-lower" aria-label="Contact and brand partnership forms">
+            <section class="contact-panel contact-form-panel" aria-labelledby="contact-form-title">
+                <p class="contact-kicker">SEND A MESSAGE TO THE LAB</p>
+                <h2 id="contact-form-title">GET IN TOUCH</h2>
+                <p class="contact-form-note" id="contact-form-note">This form prepares an email draft in your mail app. It does not send information to a server; review and send the draft yourself.</p>
                 <form class="contact-form" id="contact-form" action="mailto:chudogenlab@gmail.com" method="post" enctype="text/plain" aria-describedby="contact-form-note">
                     <div class="contact-form__row">
-                        <label for="contact-name">Name
-                            <input id="contact-name" name="name" autocomplete="name" required>
+                        <label for="contact-name">Your Name
+                            <input id="contact-name" name="name" autocomplete="name" placeholder="How should we address you?" required>
                         </label>
-                        <label for="contact-email">Email
-                            <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                        <label for="contact-email">Email Address
+                            <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
                         </label>
                     </div>
                     <label for="contact-subject">Subject
-                        <input id="contact-subject" name="subject" required>
+                        <select id="contact-subject" name="subject" required>
+                            <option value="" selected disabled>Select a topic</option>
+                            <option>General Inquiry</option>
+                            <option>Fan Message</option>
+                            <option>Business Partnership</option>
+                            <option>Advertising</option>
+                            <option>Technical Support</option>
+                            <option>Other</option>
+                        </select>
                     </label>
-                    <label for="contact-message">Message
-                        <textarea id="contact-message" name="message" rows="7" required></textarea>
+                    <label for="contact-message">Your Message
+                        <textarea id="contact-message" name="message" rows="5" placeholder="Tell us what is on your mind..." required></textarea>
                     </label>
-                    <button class="contact-submit" type="submit">Open Email Draft</button>
+                    <button class="contact-submit" type="submit">Send Message <span aria-hidden="true">↗</span></button>
                 </form>
             </section>
 
-            <aside class="contact-side" aria-label="Contact options">
-                <section class="contact-card">
-                    <h2>General Inquiries</h2>
-                    <p>Questions about the characters, shorts, or the studio?</p>
-                    <a href="mailto:chudogenlab@gmail.com">chudogenlab@gmail.com</a>
-                </section>
-                <section class="contact-card contact-card--partnerships">
-                    <h2>Brand Partnerships</h2>
-                    <p>Share a campaign brief or explore what we can create together.</p>
-                    <div class="contact-links">
-                        <a href="mailto:chudogenlab@gmail.com?subject=Brand%20partnership">Email Partnerships</a>
-                        <a href="work-with-us.html">Work with us</a>
-                    </div>
-                </section>
-                <section class="contact-card">
-                    <h2>Social Media</h2>
-                    <div class="contact-links">
-                        <a href="https://www.instagram.com/chudogenlab" target="_blank" rel="noopener noreferrer">Instagram</a>
-                        <a href="https://www.youtube.com/@ChudogenLabOfficial" target="_blank" rel="noopener noreferrer">YouTube</a>
-                    </div>
-                </section>
-                <section class="contact-card contact-card--media">
-                    <h2>Media Kit</h2>
-                    <p>See the latest performance figures and audience breakdown.</p>
-                    <a href="work-with-us.html#media-kit">View Media Kit</a>
-                </section>
+            <aside class="contact-panel contact-partnerships" aria-labelledby="partnerships-title">
+                <p class="contact-kicker">LET'S BUILD SOMETHING TOGETHER</p>
+                <h2 id="partnerships-title">FOR BRAND PARTNERSHIPS</h2>
+                <p>Interested in collaborations, UGC, brand integrations or custom campaigns? Let's bring your ideas to life in the Chudogen universe.</p>
+                <div class="contact-handshake" aria-hidden="true">
+                    <span class="contact-handshake__platform"></span>
+                    <svg viewBox="0 0 160 120"><path d="m13 43 24-22 26 3 14 13 14-13 25-2 30 25-22 32-19 22-12-9-10 12-12-9-11 8-23-20L13 43Z"/><path d="m38 24 16 15 13-1 16 11-10 12-16-9-14 3-12-12m55-4L75 54l-9 12m32-26L82 57m31-12L94 65m22-27 21 17-13 15"/><path d="m38 24-8-8-27 25 10 10m96-32 10-10 28 24-14 17"/></svg>
+                </div>
+                <a class="contact-submit contact-partnerships__button" href="work-with-us.html">Go to Work with us <span aria-hidden="true">↗</span></a>
             </aside>
-
-            <div class="contact-portrait">
-                <img id="contact-portrait" src="images/chudogen-contact.webp" width="900" height="1200" alt="Chudogen wearing a headset" loading="lazy">
-            </div>
-        </div>
+        </section>
     </main>
 
-    <footer class="footer">
+    <footer class="footer contact-footer">
         <p class="footer__copy">© ChudogenLab 2026</p>
+        <nav class="contact-footer__nav" aria-label="Footer navigation">
+            <a href="shorts.html">Shorts</a><a href="characters.html">Characters</a><a href="about.html">About</a><a href="shop.html">Shop</a><a href="work-with-us.html">Work with us</a>
+        </nav>
+        <div class="contact-footer__socials" aria-label="Social media and email">
+            <a href="https://www.instagram.com/chudogenlab" target="_blank" rel="noopener noreferrer"><img src="images/Instagram.png" width="24" height="24" alt="">Instagram</a>
+            <a href="https://www.facebook.com/chudogenlab" target="_blank" rel="noopener noreferrer"><img src="images/social/facebook.svg" width="24" height="24" alt="">Facebook</a>
+            <a href="https://www.youtube.com/@ChudogenLab" target="_blank" rel="noopener noreferrer"><img src="images/YouTube.png" width="24" height="24" alt="">YouTube</a>
+            <a href="https://www.tiktok.com/@chudogenlab" target="_blank" rel="noopener noreferrer"><img src="images/social/tiktok.svg" width="24" height="24" alt="">TikTok</a>
+            <a href="mailto:chudogenlab@gmail.com">Email</a>
+        </div>
     </footer>
 </body>
 </html>

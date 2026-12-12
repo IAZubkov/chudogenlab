@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
     <title>Shop | Chudogen Lab</title>
-    <meta name="description" content="Wear the Chaos. Official Chudogen Lab merchandise is coming soon.">
+    <meta name="description" content="The official Chudogen Lab merchandise collection is coming soon. Discover a new way to become part of our universe.">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/adaptive.css">
-    <link rel="stylesheet" href="css/shop.css">
+    <link rel="stylesheet" href="css/shop.css?v=living-shop-20261212">
     <link rel="stylesheet" href="css/living-universe/header.css">
+    <link rel="stylesheet" href="css/living-universe/i18n.css?v=i18n-final-audit-20261212">
     <link rel="stylesheet" href="css/living-universe/account.css">
-    <script src="scripts/living-universe/account.js?v=auth-disabled-release-1" defer></script>
-    <script src="scripts/living-universe/motion.js" defer></script>
+    <script src="scripts/living-universe/i18n.js?v=living-shop-20261212" defer></script>
+    <script src="scripts/living-universe/account.js?v=localized-ui-20261212" defer></script>
+    <script src="scripts/living-universe/motion.js?v=unified-body-state-20261212" defer></script>
     <script src="scripts/living-universe/home.js" defer></script>
 </head>
 <body class="shop-page">
@@ -27,7 +30,7 @@
     </svg>
     <header class="universe-header">
         <a class="universe-logo" href="index.html" aria-label="Chudogen Lab Home">
-            <img class="universe-logo__mark" src="images/living-universe/logo/chudogen-logo.png" width="1536" height="1024" alt="">
+            <img class="universe-logo__mark" src="images/living-universe/logo/chudogen-logo-header.png" width="256" height="170" alt="">
             <span class="universe-logo__wordmark" aria-hidden="true"><span>CHUDOGEN</span><span>LAB</span></span>
         </a>
         <button class="universe-menu-toggle" type="button" aria-controls="universe-navigation" aria-expanded="false" aria-label="Menu" data-aria-label="menu">
@@ -46,39 +49,75 @@
         <div class="universe-controls">
             <a class="universe-social header-social-network" href="https://www.instagram.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/Instagram.png" alt="" width="24" height="24"></a>
             <a class="universe-social header-social-network" href="https://www.facebook.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="images/social/facebook.svg" alt="" width="24" height="24"></a>
-            <a class="universe-social header-social-network" href="https://www.youtube.com/@ChudogenLabOfficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/YouTube.png" alt="" width="24" height="24"></a>
+            <a class="universe-social header-social-network" href="https://www.youtube.com/@ChudogenLab" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/YouTube.png" alt="" width="24" height="24"></a>
             <a class="universe-social header-social-network" href="https://www.tiktok.com/@chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="images/social/tiktok.svg" alt="" width="24" height="24"></a>
             <a class="universe-social universe-support" href="support.html" aria-label="Favorites" data-aria-label="favorites" title="Favorites"><svg class="universe-icon" aria-hidden="true"><use href="#icon-support"/></svg></a>
             <button class="universe-account" id="universe-account" type="button" aria-label="Account" data-aria-label="account" aria-haspopup="dialog" aria-controls="account-dialog">
                 <svg class="universe-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
             </button>
             <select id="universe-language" aria-label="Language">
-                <option value="en">EN</option>
-                <option value="ru">RU</option>
+                <option value="en">EN</option><option value="ru">RU</option><option value="hi">HI</option><option value="zh">ZH</option><option value="ar">AR</option><option value="de">DE</option><option value="fr">FR</option><option value="es-ES">ES</option><option value="pt-BR">PT-BR</option><option value="es-MX">ES-MX</option>
             </select>
             <button type="button" id="universe-motion" aria-pressed="true">Motion ON</button>
         </div>
     </header>
 
     <main class="shop-main">
-        <h1 class="shop-screen-reader">Chudogen Lab Shop: Wear the Chaos. Official merchandise coming soon.</h1>
-        <img class="shop-banner" src="images/banner-shop.webp" alt="Chudogen and friends inside the Chudogen Lab Shop" width="1600" height="901" fetchpriority="high">
-        <a class="shop-instagram" href="https://www.instagram.com/chudogenlab" target="_blank" rel="noopener noreferrer">Follow Us on Instagram</a>
-        <section class="shop-categories" aria-labelledby="shop-categories-title">
-            <h2 id="shop-categories-title">Merch Categories</h2>
-            <ul>
-                <li>T-shirts</li>
-                <li>Hoodies</li>
-                <li>Caps</li>
-                <li>Mugs</li>
-                <li>Collectible Figures</li>
-                <li>Posters</li>
-            </ul>
-        </section>
+        <h1 class="shop-screen-reader">Shop</h1>
+        <figure class="shop-hero-frame">
+            <img class="shop-banner" src="images/living-universe/backgrounds/shop-coming-soon.webp" alt="Chudogen Lab merchandise announcement" width="1672" height="941" loading="eager" decoding="async" fetchpriority="high">
+        </figure>
+
+        <div class="shop-lower" data-lazy-background="images/shop/backgrounds/shop-bg.webp">
+            <section class="shop-intro" aria-labelledby="shop-title">
+                <p class="shop-eyebrow">A NEW WAY INTO THE UNIVERSE</p>
+                <h2 id="shop-title">THE NEXT LEVEL OF CHAOS</h2>
+                <p class="shop-tagline">Wear the chaos. Own the universe.</p>
+                <p class="shop-description">The official Chudogen Lab merchandise collection is coming soon. Discover a new way to become part of our universe.</p>
+            </section>
+
+            <section class="shop-preview" aria-labelledby="shop-preview-title">
+                <h3 id="shop-preview-title" class="shop-screen-reader">Coming soon categories</h3>
+                <p class="shop-preview-note">Preview categories for the upcoming store — not available for purchase yet.</p>
+                <div class="shop-category-grid">
+                    <article class="shop-category-card">
+                        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8 8 12l-5 10 8 4 4-6v20h18V20l4 6 8-4-5-10-8-4c-2 4-5 6-8 6s-6-2-8-6Z"/><path d="M18 9c1 3 3 5 6 5s5-2 6-5"/></svg>
+                        <h4>Apparel</h4>
+                    </article>
+                    <article class="shop-category-card">
+                        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 17h24l-2 26H14l-2-26Z"/><path d="M18 18v-5a6 6 0 0 1 12 0v5M18 26h12"/></svg>
+                        <h4>Accessories</h4>
+                    </article>
+                    <article class="shop-category-card">
+                        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 17 10v20L24 44 7 34V14L24 4Z"/><path d="m7 14 17 10 17-10M24 24v20M15 9l17 10"/></svg>
+                        <h4>Collectibles</h4>
+                    </article>
+                    <article class="shop-category-card">
+                        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 29 18l15 1-11 9 4 15-13-8-13 8 4-15-11-9 15-1 5-14Z"/><path d="m8 7 2 4m28-4-2 4M5 31l5-1m33 1-5-1"/></svg>
+                        <h4>Exclusive Designs</h4>
+                    </article>
+                </div>
+            </section>
+
+            <nav class="shop-actions" aria-label="Explore Chudogen Lab">
+                <a class="shop-action shop-action--primary" href="shorts.html">Watch Shorts</a>
+                <a class="shop-action shop-action--secondary" href="characters.html">Meet the Characters</a>
+            </nav>
+        </div>
     </main>
 
-    <footer class="footer">
+    <footer class="footer shop-footer">
         <p class="footer__copy">© ChudogenLab 2026</p>
+        <nav class="shop-footer-nav" aria-label="Footer navigation">
+            <a href="shorts.html">Shorts</a><a href="characters.html">Characters</a><a href="contact.html">Contact</a>
+        </nav>
+        <div class="shop-footer-socials">
+            <a href="https://www.instagram.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/Instagram.png" width="22" height="22" alt=""></a>
+            <a href="https://www.facebook.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="images/social/facebook.svg" width="22" height="22" alt=""></a>
+            <a href="https://www.youtube.com/@ChudogenLab" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/YouTube.png" width="22" height="22" alt=""></a>
+            <a href="https://www.tiktok.com/@chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="images/social/tiktok.svg" width="22" height="22" alt=""></a>
+        </div>
     </footer>
+    <script src="scripts/lazy-backgrounds.js" defer></script>
 </body>
 </html>

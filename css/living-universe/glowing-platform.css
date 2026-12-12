@@ -1,0 +1,52 @@
+.glow-platform {
+    position: absolute;
+    isolation: isolate;
+    overflow: visible;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.glow-platform__base {
+    position: absolute;
+    border-radius: inherit;
+}
+
+.glow-platform__pulse {
+    position: absolute;
+    z-index: 2;
+    inset: -10% -2%;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(ellipse, rgb(95 233 255 / 27%), rgb(112 69 255 / 16%) 50%, transparent 76%);
+    box-shadow: 0 0 34px rgb(105 234 255 / 40%), 0 0 58px rgb(168 111 255 / 24%);
+    opacity: .20;
+}
+
+.glow-platform__base {
+    z-index: 1;
+    inset: 0;
+    border: 2px solid #87eaff;
+    background: radial-gradient(ellipse, rgb(95 233 255 / 49%), rgb(112 69 255 / 21%) 47%, transparent 73%);
+    box-shadow: 0 0 13px #69eaffd9, 0 0 35px #69eaffa8, 0 0 57px #a86fff77,
+        inset 0 0 18px #a86fffba, inset 0 -12px 24px #57dffff0;
+}
+
+.glow-platform__base::before,
+.glow-platform__base::after {
+    content: "";
+    position: absolute;
+    border: 2px solid;
+    border-radius: 50%;
+}
+
+.glow-platform__base::before {
+    inset: -10% 5%;
+    border-color: rgb(182 154 255 / 92%);
+    box-shadow: 0 0 17px #b69aff, inset 0 0 13px #b69aff8c;
+}
+
+.glow-platform__base::after {
+    inset: 14% 12%;
+    border-color: rgb(194 243 255 / 83%);
+    box-shadow: 0 0 14px #71e7ff;
+}

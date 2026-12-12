@@ -1,7 +1,6 @@
 (() => {
     const sky = document.querySelector(".universe-transport");
     const interfaceBlock = document.querySelector(".universe-hero__copy");
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const compact = matchMedia("(max-width: 1024px)");
     const random = (min, max) => min + Math.random() * (max - min);
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -44,7 +43,9 @@
         const image = new Image(1774, 887);
         image.alt = "";
         image.decoding = "async";
-        image.src = `images/living-universe/transport/${route.file}.png`;
+        image.loading = "lazy";
+        image.fetchPriority = "low";
+        image.src = `images/living-universe/transport/${route.file}.webp`;
         element.append(image);
         sky.append(element);
         return { ...route, element, flight: null, due: random(250, 6500) };
@@ -158,7 +159,7 @@
     }
 
     function updatePlayback() {
-        const motionEnabled = document.body.dataset.motion === "on" && !reducedMotion.matches;
+        const motionEnabled = document.body.dataset.motion === "on";
         const running = motionEnabled && !document.hidden && document.body.dataset.stageVisible !== "false";
         sky.classList.toggle("is-running", running);
         if (running && frame === null) {
@@ -171,7 +172,7 @@
     }
 
     readBounds();
-    if (document.body.dataset.motion !== "on" || reducedMotion.matches) {
+    if (document.body.dataset.motion !== "on") {
         startFlight(vehicles[1], .77);
         render(vehicles[1]);
     }
@@ -182,7 +183,6 @@
     });
     geometryObserver.observe(sky);
     geometryObserver.observe(interfaceBlock);
-    reducedMotion.addEventListener("change", updatePlayback);
     document.addEventListener("visibilitychange", updatePlayback);
     updatePlayback();
 })();

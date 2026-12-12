@@ -28,7 +28,7 @@
     z-index: -1;
     pointer-events: none;
     container-type: size;
-    background: url("../../images/living-universe/backgrounds/future-city-final.png") center / cover no-repeat;
+    background: url("../../images/living-universe/backgrounds/future-city-final.webp") center / cover no-repeat;
 }
 .universe-globe-mark {
     position: absolute;

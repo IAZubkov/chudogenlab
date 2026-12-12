@@ -4,7 +4,6 @@
     if (!context) return;
 
     const city = canvas.parentElement;
-    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const mobile = matchMedia("(max-width: 800px), (max-width: 1024px) and (max-height: 460px)");
     // Effect coordinates follow the same centered cover crop as the city CSS.
     const sceneWidth = 850;
@@ -69,7 +68,7 @@
     dnaPlate.addEventListener("load", () => {
         if (frame === null) drawStill();
     });
-    dnaPlate.src = "images/living-universe/effects/dna-glass-clean.png";
+    dnaPlate.src = "images/living-universe/effects/dna-glass-clean.webp";
 
     // Sample the existing city texture only for the small foliage patches.
     const background = new Image();
@@ -315,7 +314,7 @@
     }
 
     function updatePlayback() {
-        const animated = document.body.dataset.motion === "on" && !reduceMotion.matches;
+        const animated = document.body.dataset.motion === "on";
         if (animated && !document.hidden && document.body.dataset.stageVisible !== "false") {
             if (frame === null) frame = requestAnimationFrame(tick);
             return;
@@ -329,7 +328,6 @@
     resize();
     new ResizeObserver(resize).observe(city);
     new MutationObserver(updatePlayback).observe(document.body, { attributeFilter: ["data-motion", "data-stage-visible"] });
-    reduceMotion.addEventListener("change", updatePlayback);
     document.addEventListener("visibilitychange", updatePlayback);
     updatePlayback();
 })();

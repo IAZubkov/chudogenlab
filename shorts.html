@@ -3,17 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="preload" as="image" href="images/living-universe/backgrounds/shorts-theater.webp" fetchpriority="high">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
     <meta name="theme-color" content="#7953B5">
-    <title>Chudogen Shorts | Chudogen Lab</title>
+    <title>Shorts | Chudogen Lab</title>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/adaptive.css">
-    <link rel="stylesheet" href="css/shorts.css">
+    <link rel="stylesheet" href="css/shorts.css?v=living-shorts-theater-20261212">
+    <script src="scripts/living-universe/i18n.js?v=living-shorts-theater-20261212" defer></script>
     <script src="scripts/shorts-catalog.js" defer></script>
     <script src="scripts/shorts.js" defer></script>
     <link rel="stylesheet" href="css/living-universe/header.css">
+    <link rel="stylesheet" href="css/living-universe/i18n.css?v=i18n-final-audit-20261212">
     <link rel="stylesheet" href="css/living-universe/account.css">
-    <script src="scripts/living-universe/account.js?v=auth-disabled-release-1" defer></script>
-    <script src="scripts/living-universe/motion.js" defer></script>
+    <script src="scripts/living-universe/account.js?v=localized-ui-20261212" defer></script>
+    <script src="scripts/living-universe/motion.js?v=unified-body-state-20261212" defer></script>
     <script src="scripts/living-universe/home.js" defer></script>
 </head>
 <body class="shorts-page">
@@ -29,7 +33,7 @@
     </svg>
     <header class="universe-header">
         <a class="universe-logo" href="index.html" aria-label="Chudogen Lab Home">
-            <img class="universe-logo__mark" src="images/living-universe/logo/chudogen-logo.png" width="1536" height="1024" alt="">
+            <img class="universe-logo__mark" src="images/living-universe/logo/chudogen-logo-header.png" width="256" height="170" alt="">
             <span class="universe-logo__wordmark" aria-hidden="true"><span>CHUDOGEN</span><span>LAB</span></span>
         </a>
         <button class="universe-menu-toggle" type="button" aria-controls="universe-navigation" aria-expanded="false" aria-label="Menu" data-aria-label="menu">
@@ -48,15 +52,14 @@
         <div class="universe-controls">
             <a class="universe-social header-social-network" href="https://www.instagram.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/Instagram.png" alt="" width="24" height="24"></a>
             <a class="universe-social header-social-network" href="https://www.facebook.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="images/social/facebook.svg" alt="" width="24" height="24"></a>
-            <a class="universe-social header-social-network" href="https://www.youtube.com/@ChudogenLabOfficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/YouTube.png" alt="" width="24" height="24"></a>
+            <a class="universe-social header-social-network" href="https://www.youtube.com/@ChudogenLab" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/YouTube.png" alt="" width="24" height="24"></a>
             <a class="universe-social header-social-network" href="https://www.tiktok.com/@chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="images/social/tiktok.svg" alt="" width="24" height="24"></a>
             <a class="universe-social universe-support" href="support.html" aria-label="Favorites" data-aria-label="favorites" title="Favorites"><svg class="universe-icon" aria-hidden="true"><use href="#icon-support"/></svg></a>
             <button class="universe-account" id="universe-account" type="button" aria-label="Account" data-aria-label="account" aria-haspopup="dialog" aria-controls="account-dialog">
                 <svg class="universe-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
             </button>
             <select id="universe-language" aria-label="Language">
-                <option value="en">EN</option>
-                <option value="ru">RU</option>
+                <option value="en">EN</option><option value="ru">RU</option><option value="hi">HI</option><option value="zh">ZH</option><option value="ar">AR</option><option value="de">DE</option><option value="fr">FR</option><option value="es-ES">ES</option><option value="pt-BR">PT-BR</option><option value="es-MX">ES-MX</option>
             </select>
             <button type="button" id="universe-motion" aria-pressed="true">Motion ON</button>
         </div>
@@ -65,8 +68,8 @@
     <main class="shorts-main">
         <section class="shorts-intro" aria-labelledby="shorts-title">
             <p class="shorts-eyebrow">A little chaos goes a long way</p>
-            <h1 id="shorts-title">Chudogen <span>Shorts</span></h1>
-            <p class="shorts-subtitle">Small adventures. Big chaos.</p>
+            <h1 id="shorts-title">Shorts</h1>
+            <p class="shorts-subtitle">CHUDOGEN LAB VIDEO THEATER</p>
             <div class="shorts-filters" role="group" aria-label="Filter shorts">
                 <button class="shorts-filter is-active" type="button" data-filter="all" aria-pressed="true">All Shorts <span id="shorts-count"></span></button>
                 <button class="shorts-filter" type="button" data-filter="latest" aria-pressed="false">Latest</button>

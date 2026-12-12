@@ -3,17 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel="preload" as="image" href="images/living-universe/backgrounds/work-with-us-hall.webp" fetchpriority="high">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
     <title>Work with us | Chudogen Lab</title>
-    <meta name="description" content="Partner with Chudogen Lab on sponsored Shorts, brand integrations, product placement and custom 3D animation.">
+    <meta name="description" content="Create brand partnerships, UGC ads, animated campaigns and character integrations with Chudogen Lab.">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/adaptive.css">
-    <link rel="stylesheet" href="css/work-with-us.css">
-    <script src="scripts/living-universe/motion.js" defer></script>
-    <script src="scripts/project-stats.js" defer></script>
-    <script src="scripts/media-kit.js" defer></script>
+    <link rel="stylesheet" href="css/work-with-us.css?v=platform-static-glow-20261213-3">
+    <link rel="stylesheet" href="css/living-universe/glowing-platform.css?v=platform-static-glow-20261213-3">
+    <script src="scripts/living-universe/i18n.js?v=i18n-final-audit-20261212" defer></script>
+    <script src="scripts/living-universe/motion.js?v=unified-body-state-20261212" defer></script>
+    <script src="scripts/project-stats.js?v=86-shorts-20261211" defer></script>
+    <script src="scripts/media-kit.js?v=media-kit-pdf-20261212" defer></script>
+    <script src="scripts/work-with-us.js?v=locale-email-20261212" defer></script>
     <link rel="stylesheet" href="css/living-universe/header.css">
+    <link rel="stylesheet" href="css/living-universe/i18n.css?v=i18n-final-audit-20261212">
     <link rel="stylesheet" href="css/living-universe/account.css">
-    <script src="scripts/living-universe/account.js?v=auth-disabled-release-1" defer></script>
+    <script src="scripts/living-universe/account.js?v=localized-ui-20261212" defer></script>
     <script src="scripts/living-universe/home.js" defer></script>
 </head>
 <body class="work-page">
@@ -29,7 +35,7 @@
     </svg>
     <header class="universe-header">
         <a class="universe-logo" href="index.html" aria-label="Chudogen Lab Home">
-            <img class="universe-logo__mark" src="images/living-universe/logo/chudogen-logo.png" width="1536" height="1024" alt="">
+            <img class="universe-logo__mark" src="images/living-universe/logo/chudogen-logo-header.png" width="256" height="170" alt="">
             <span class="universe-logo__wordmark" aria-hidden="true"><span>CHUDOGEN</span><span>LAB</span></span>
         </a>
         <button class="universe-menu-toggle" type="button" aria-controls="universe-navigation" aria-expanded="false" aria-label="Menu" data-aria-label="menu">
@@ -48,15 +54,14 @@
         <div class="universe-controls">
             <a class="universe-social header-social-network" href="https://www.instagram.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/Instagram.png" alt="" width="24" height="24"></a>
             <a class="universe-social header-social-network" href="https://www.facebook.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="images/social/facebook.svg" alt="" width="24" height="24"></a>
-            <a class="universe-social header-social-network" href="https://www.youtube.com/@ChudogenLabOfficial" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/YouTube.png" alt="" width="24" height="24"></a>
+            <a class="universe-social header-social-network" href="https://www.youtube.com/@ChudogenLab" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/YouTube.png" alt="" width="24" height="24"></a>
             <a class="universe-social header-social-network" href="https://www.tiktok.com/@chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="images/social/tiktok.svg" alt="" width="24" height="24"></a>
             <a class="universe-social universe-support" href="support.html" aria-label="Favorites" data-aria-label="favorites" title="Favorites"><svg class="universe-icon" aria-hidden="true"><use href="#icon-support"/></svg></a>
             <button class="universe-account" id="universe-account" type="button" aria-label="Account" data-aria-label="account" aria-haspopup="dialog" aria-controls="account-dialog">
                 <svg class="universe-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
             </button>
             <select id="universe-language" aria-label="Language">
-                <option value="en">EN</option>
-                <option value="ru">RU</option>
+                <option value="en">EN</option><option value="ru">RU</option><option value="hi">HI</option><option value="zh">ZH</option><option value="ar">AR</option><option value="de">DE</option><option value="fr">FR</option><option value="es">ES</option>
             </select>
             <button type="button" id="universe-motion" aria-pressed="true">Motion ON</button>
         </div>
@@ -65,100 +70,104 @@
     <main class="work-main">
         <section class="work-hero" aria-labelledby="work-title">
             <div class="work-hero__copy">
-                <h1 id="work-title">Your Brand. <span>Our Imagination.</span></h1>
-                <p>We turn brands into unforgettable animated stories.</p>
-                <div class="work-actions">
-                    <a class="work-button" href="#lets-work-together">Let's Collaborate</a>
-                    <a class="work-button work-button--outline" href="#media-kit">View Media Kit</a>
-                </div>
+                <p class="work-kicker">CHUDOGEN LAB · BRAND PARTNERSHIPS</p>
+                <h1 id="work-title">WORK<br><span>WITH US</span></h1>
+                <p class="work-hero__subtitle">Brand partnerships, UGC, animated ads and collaborations in the Chudogen universe.</p>
+                <a class="work-button" href="#collaboration-form">Request a Collab <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="work-hero__art">
-                <img src="images/chudogen-business.webp" alt="Chudogen in business attire" width="900" height="1125" fetchpriority="high">
+            <div class="work-hero__cast" aria-label="Chudogen Lab business characters">
+                <div class="work-hero__platform glow-platform" aria-hidden="true"><span class="glow-platform__pulse"></span><span class="glow-platform__base"></span></div>
+                <img class="work-hero__chudogen" src="images/living-universe/characters/chudogen-business.webp" width="1025" height="1535" alt="Chudogen in a business suit" loading="eager" decoding="async" fetchpriority="high">
+                <img class="work-hero__eagle" src="images/living-universe/characters/eagle.webp" width="941" height="1672" alt="Eagle in business attire" loading="eager" decoding="async" fetchpriority="high">
             </div>
-        </section>
-
-        <section class="work-kit" id="media-kit" aria-labelledby="kit-title">
-            <header class="work-kit__heading">
-                <h2 id="kit-title">Media Kit &amp; Performance Statistics</h2>
-                <p>Last updated: <time id="media-kit-updated"></time></p>
-            </header>
-            <div class="work-kit__layout">
-                <div class="work-kit__preview">
-                    <img id="media-kit-preview" width="2172" height="2896" loading="lazy" alt="Chudogen Lab Media Kit">
-                    <div class="work-kit__actions">
-                        <button class="work-button" id="media-kit-open" type="button" aria-haspopup="dialog" aria-controls="media-kit-dialog">View Media Kit</button>
-                        <a class="work-button work-button--outline" id="media-kit-download" download>Download Media Kit</a>
-                        <a class="work-button work-button--outline" href="mailto:chudogenlab@gmail.com">Email Us</a>
-                    </div>
-                </div>
-                <div class="work-kit__data">
-                    <dl class="work-kit__metrics" id="media-kit-metrics" aria-label="Audience metrics"></dl>
-                </div>
-            </div>
-            <dl class="work-stats" aria-label="Chudogen Lab in numbers">
-                <div><dt>Original Shorts</dt><dd id="project-shorts"></dd></div>
-                <div><dt>Original Characters</dt><dd id="project-characters"></dd></div>
-                <div><dt>Audience</dt><dd>Global</dd></div>
-            </dl>
-        </section>
-
-        <section class="work-audience" aria-labelledby="audience-title">
-            <div>
-                <h2 id="audience-title">Our Audience</h2>
-                <p>We make short-form entertainment for an international audience. Expressive 3D characters and visual comedy make the stories easy to follow across languages.</p>
-                <a class="work-button work-button--outline" href="shorts.html">Explore the Shorts</a>
-            </div>
-            <div>
-                <h3>Audience Geography</h3>
-                <ul class="work-kit__countries" id="media-kit-countries"></ul>
+            <div class="work-hero__features" aria-label="Chudogen Lab partnership highlights">
+                <article class="work-feature"><span class="work-feature__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="5"/><path d="m13 11 8 5-8 5z"/></svg></span><div><h2>3D Comedy Shorts</h2><p>Original stories in a distinctive animated universe.</p></div></article>
+                <article class="work-feature"><span class="work-feature__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m16 3 12 7v12l-12 7-12-7V10zM4 10l12 7 12-7M16 17v12"/></svg></span><div><h2>Brand Integrations</h2><p>Creative, story-led ways to meet the cast.</p></div></article>
+                <article class="work-feature"><span class="work-feature__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="7" y="3" width="18" height="26" rx="4"/><path d="M12 9h8M12 14h8M12 19h5"/></svg></span><div><h2>UGC Ads</h2><p>Short-form creative for social platforms.</p></div></article>
+                <article class="work-feature"><span class="work-feature__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4a19 19 0 0 1 0 24M16 4a19 19 0 0 0 0 24"/></svg></span><div><h2>Global Audience</h2><p>Stories made to travel across languages.</p></div></article>
             </div>
         </section>
 
         <section class="work-services" id="creative-services" aria-labelledby="services-title">
-            <div class="work-section-heading">
-                <h2 id="services-title">What We Create</h2>
-                <p>Give your brand a role in our 3D comedy universe or commission a story built around your brief.</p>
-            </div>
+            <header class="work-section-heading"><p class="work-kicker">BUILT FOR COLLABORATION</p><h2 id="services-title">OUR COLLABORATION SERVICES</h2></header>
             <div class="work-services__grid">
-                <section class="work-card">
-                    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="15" height="15" rx="4"/><rect x="13" y="13" width="15" height="15" rx="4"/></svg>
-                    <h3>Brand Integration</h3>
-                    <p>Build a comic premise around what your brand does well. Give the cast a reason to use it and let the story carry the message.</p>
-                </section>
-                <section class="work-card">
-                    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="3" width="16" height="26" rx="4"/><path d="m14 11 6 5-6 5z"/></svg>
-                    <h3>Sponsored Shorts</h3>
-                    <p>Partner on a short comedy set in the Chudogen universe, with a clear sponsor message and a story that works on its own.</p>
-                </section>
-                <section class="work-card">
-                    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 4 11 6v12l-11 6-11-6V10zM5 10l11 6 11-6M16 16v12"/></svg>
-                    <h3>Custom 3D Animation</h3>
-                    <p>Develop a piece for a campaign, game reveal or product launch. We use AI-powered animation tools to explore visual ideas for your brief.</p>
-                </section>
-                <section class="work-card">
-                    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12V5h7m10 0h7v7m0 8v7h-7m-10 0H4v-7"/><path d="M12 11h8v10h-8z"/></svg>
-                    <h3>Product Placement</h3>
-                    <p>Make your product part of the scene as a recognizable prop or detail. Agree on how it appears while leaving room for the joke.</p>
-                </section>
+                <article class="work-card"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="3" width="16" height="26" rx="4"/><path d="m14 11 6 5-6 5z"/></svg><h3>Sponsored Shorts</h3><p>Bring a brand message into a complete comedy story.</p></article>
+                <article class="work-card"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="3"/><path d="M10 13h12M10 18h8M16 3v4m0 18v4"/></svg><h3>UGC / Product Ads</h3><p>Make a product the center of a fast, character-led ad.</p></article>
+                <article class="work-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="6"/><path d="M5 29v-3a11 11 0 0 1 22 0v3M3 7l2-4 2 4m18 0 2-4 2 4"/></svg><h3>Character Integrations</h3><p>Give your campaign a memorable face from our cast.</p></article>
+                <article class="work-card"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="8" r="3"/><circle cx="25" cy="8" r="3"/><circle cx="16" cy="24" r="3"/><path d="m10 9 4 12m8-12-4 12M10 8h12"/></svg><h3>Cross-platform Campaigns</h3><p>Shape content for the channels in your campaign brief.</p></article>
             </div>
         </section>
 
-        <section class="work-process" aria-labelledby="process-title">
-            <h2 id="process-title">How We Work</h2>
-            <ol>
-                <li><h3>Brief</h3><p>Share your goals, audience and launch plans.</p></li>
-                <li><h3>Concept</h3><p>Agree on the story, tone and role of your brand.</p></li>
-                <li><h3>Production</h3><p>Develop the animation and review it together.</p></li>
-                <li><h3>Launch</h3><p>Prepare the final animation for the agreed channels.</p></li>
-            </ol>
+        <section class="work-kit" id="media-kit" aria-labelledby="kit-title">
+            <header class="work-section-heading work-kit__heading"><div><p class="work-kicker">CHUDOGEN LAB · VERIFIED PROJECT DATA</p><h2 id="kit-title">MEDIA KIT &amp; RESULTS</h2></div><p class="work-kit__updated">Last updated: <time id="media-kit-updated"></time></p></header>
+            <dl class="work-results" aria-label="Chudogen Lab statistics">
+                <div><dt>Instagram Views · Last 30 Days</dt><dd><span id="work-total-views">—</span><small id="work-views-growth"></small></dd></div>
+                <div><dt>Instagram Followers</dt><dd><span id="work-followers">—</span><small id="work-followers-growth"></small></dd></div>
+                <div><dt>Original Animated Shorts</dt><dd id="project-shorts">—</dd></div>
+                <div><dt>Characters</dt><dd id="project-characters">—</dd></div>
+                <div><dt>Audience Ages 18–44</dt><dd id="work-audience-18-44">—</dd></div>
+                <div><dt>Instagram Unique Viewers</dt><dd><span id="work-unique-viewers">—</span><small id="work-unique-viewers-growth"></small></dd></div>
+            </dl>
+            <p class="work-results__source"><strong>Instagram Professional Dashboard</strong> · <span id="work-stats-period"></span></p>
+            <div class="work-kit__layout">
+                <div class="work-kit__preview">
+                    <img id="media-kit-preview" width="1600" height="900" loading="lazy" decoding="async" alt="Chudogen Lab Media Kit cover">
+                    <div class="work-kit__actions">
+                        <button class="work-button work-button--outline" id="media-kit-open" type="button" aria-haspopup="dialog" aria-controls="media-kit-dialog">View Media Kit</button>
+                    <a class="work-button" id="media-kit-download" href="assets/media-kit/chudogen-lab-media-kit.pdf" download="Chudogen-Lab-Media-Kit.pdf">Download Media Kit</a>
+                    </div>
+                </div>
+            </div>
+            <div class="work-audience work-audience--geography">
+                <h3>Audience Geography</h3>
+                <p>Audience distribution by country</p>
+                <ul class="work-kit__countries" id="media-kit-countries"></ul>
+            </div>
+            <div class="work-audience-breakdowns" aria-label="Instagram audience demographics">
+                <section class="work-audience work-audience--compact" aria-labelledby="audience-age-title"><h3 id="audience-age-title">Audience Age</h3><ul id="media-kit-age"></ul></section>
+                <section class="work-audience work-audience--compact" aria-labelledby="audience-gender-title"><h3 id="audience-gender-title">Audience Gender</h3><ul id="media-kit-gender"></ul></section>
+                <section class="work-audience work-audience--compact" aria-labelledby="audience-language-title"><h3 id="audience-language-title">Audience Languages</h3><ul id="media-kit-languages"></ul></section>
+            </div>
         </section>
 
-        <section class="work-contact" id="lets-work-together" aria-labelledby="contact-title">
-            <div>
-                <h2 id="contact-title">Let's Create Together.</h2>
-                <p>Tell us what you’re launching, who you want to reach and where the animation will run.</p>
+        <section class="work-collab" id="lets-work-together" aria-labelledby="collab-title">
+            <div class="work-why">
+                <p class="work-kicker">MADE TO MAKE AN IMPRESSION</p>
+                <h2>WHY WORK WITH US</h2>
+                <ul>
+                    <li>Original 3D characters.</li>
+                    <li>Creative brand storytelling.</li>
+                    <li>Flexible collaboration formats.</li>
+                    <li>Cross-platform content.</li>
+                    <li>Growing international audience.</li>
+                </ul>
+                <div class="work-why__badges" aria-label="Project highlights">
+                    <span>Global Audience</span>
+                    <span>86 Original Animated Shorts</span>
+                    <span>Original 3D Characters</span>
+                    <span>Brand-Friendly Storytelling</span>
+                </div>
+                <div class="work-actions">
+                    <a class="work-button" href="#collaboration-form">Request a Collab</a>
+                    <a class="work-button work-button--outline" id="media-kit-download-secondary" href="assets/media-kit/chudogen-lab-media-kit.pdf" download="Chudogen-Lab-Media-Kit.pdf">Download Media Kit</a>
+                    <a class="work-button work-button--outline" href="mailto:chudogenlab@gmail.com?subject=Chudogen%20Lab%20Collaboration">Email Us</a>
+                </div>
             </div>
-            <a class="work-button work-button--outline" href="contact.html">Contact Chudogen Lab</a>
+            <form class="work-form" id="collaboration-form" aria-labelledby="collab-title">
+                <p class="work-kicker">TELL US ABOUT YOUR PROJECT</p>
+                <h2 id="collab-title">LET'S COLLABORATE</h2>
+                <p class="work-form__note">This form prepares an email in your mail app; it does not submit data to a server.</p>
+                <label>Your Name<input name="name" autocomplete="name" placeholder="How should we address you?" required></label>
+                <label>Brand / Company<input name="brand" autocomplete="organization" placeholder="Your brand or company name" required></label>
+                <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+                <label>Campaign Type<select name="campaign" required><option value="" selected disabled>Select a collaboration type</option><option>Sponsored Shorts</option><option>UGC / Product Ads</option><option>Character Integrations</option><option>Cross-platform Campaigns</option><option>Other</option></select></label>
+                <label>Estimated Budget (optional)<input name="budget" inputmode="text" autocomplete="off" placeholder="Share a range if available"></label>
+                <label>Message<textarea name="message" rows="4" placeholder="Tell us a little about your project" required></textarea></label>
+                <button class="work-button" type="submit">Send Collaboration Request <span aria-hidden="true">↗</span></button>
+                <p class="work-form__reply">We usually reply within 1–3 business days.</p>
+                <p class="work-form__fallback">Prefer email? <a href="mailto:chudogenlab@gmail.com">chudogenlab@gmail.com</a></p>
+                <p class="work-form__status" id="collaboration-status" role="status" aria-live="polite"></p>
+            </form>
         </section>
     </main>
 
@@ -167,19 +176,29 @@
             <h2 id="media-kit-dialog-title">Media Kit</h2>
             <form method="dialog">
                 <button class="work-button work-button--outline" type="submit" autofocus aria-label="Close media kit">Close</button>
+            <a class="work-button work-button--outline" id="media-kit-pdf-view" href="assets/media-kit/chudogen-lab-media-kit.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
             </form>
-            <label class="media-kit-dialog__zoom" for="media-kit-zoom">
-                <span>Zoom <output id="media-kit-zoom-level" for="media-kit-zoom">100%</output></span>
-                <input id="media-kit-zoom" type="range" min="100" max="300" step="25" value="100">
-            </label>
         </header>
-        <div class="media-kit-dialog__viewport" id="media-kit-viewport" tabindex="0" aria-label="Scrollable media kit image">
-            <img id="media-kit-full" width="2172" height="2896" alt="Chudogen Lab Media Kit">
+        <div class="media-kit-dialog__viewport" id="media-kit-viewport" aria-label="Scrollable media kit PDF">
+            <iframe id="media-kit-pdf-frame" title="Chudogen Lab Media Kit PDF" loading="lazy"></iframe>
         </div>
     </dialog>
 
     <footer class="footer">
         <p class="footer__copy">© ChudogenLab 2026</p>
+        <nav class="work-footer__nav" aria-label="Footer navigation">
+            <a href="shorts.html">Shorts</a>
+            <a href="characters.html">Characters</a>
+            <a href="shop.html">Shop</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="work-footer__socials" aria-label="Contact and social links">
+            <a href="https://www.instagram.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="images/Instagram.png" width="24" height="24" alt="">Instagram</a>
+            <a href="https://www.facebook.com/chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="images/social/facebook.svg" width="24" height="24" alt="">Facebook</a>
+            <a href="https://www.youtube.com/@ChudogenLab" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="images/YouTube.png" width="24" height="24" alt="">YouTube</a>
+            <a href="https://www.tiktok.com/@chudogenlab" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="images/social/tiktok.svg" width="24" height="24" alt="">TikTok</a>
+            <a href="mailto:chudogenlab@gmail.com" aria-label="Email Chudogen Lab">✉ Email</a>
+        </div>
     </footer>
 </body>
 </html>

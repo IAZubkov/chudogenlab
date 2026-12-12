@@ -1,11 +1,9 @@
 const minimumShortViews = 50_000;
-const shortViewsFormatter = new Intl.NumberFormat("en-US", {
-    notation: "compact",
-    maximumFractionDigits: 1
-});
-
 function formatShortViews(views) {
-    return `${shortViewsFormatter.format(views)} views`;
+    const locale = window.ChudogenI18n?.getIntlLocale() || "en-US";
+    const number = new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }).format(views);
+    const label = window.ChudogenI18n?.translate("views") || "views";
+    return `${number} ${label}`;
 }
 
 function loadShortsCatalog() {

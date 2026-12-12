@@ -126,17 +126,22 @@
     let busy = false;
     const fallbackStorage = new Map();
 
+    let statusKey = "ready";
     function translate() {
         language = document.documentElement.lang === "ru" ? 1 : 0;
+        const i18n = window.ChudogenI18n;
         for (const node of dialog.querySelectorAll("[data-account-text]")) {
-            node.textContent = copy[node.dataset.accountText][language];
+            const source = copy[node.dataset.accountText]?.[0] || "";
+            node.textContent = i18n?.translate(source) || copy[node.dataset.accountText]?.[language] || source;
         }
-        close.setAttribute("aria-label", copy.close[language]);
+        close.setAttribute("aria-label", i18n?.translate(copy.close[0]) || copy.close[language]);
+        if (statusKey) status.textContent = i18n?.translate(copy[statusKey][0]) || copy[statusKey][language];
     }
-    function message(key) { return copy[key][language]; }
+    function message(key) { return window.ChudogenI18n?.translate(copy[key][0]) || copy[key][language]; }
     function setStatus(text, kind = "info") {
         status.textContent = text;
         status.dataset.state = kind;
+        statusKey = Object.keys(copy).find(key => message(key) === text) || null;
     }
     function showForm(form, focus = true) {
         auth.hidden = false;
@@ -294,12 +299,12 @@
             showForm(signInForm, false);
             trigger.focus();
         });
-        new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+        document.addEventListener("chudogen:languagechange", translate);
         translate();
         return;
     }
 
-    new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    document.addEventListener("chudogen:languagechange", translate);
     translate();
     tabs.forEach((tab, index) => {
         tab.addEventListener("click", () => { showForm(index ? registerForm : signInForm, false); setStatus(message("ready")); });

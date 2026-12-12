@@ -1,0 +1,135 @@
+.universe-language-picker {
+    position: relative;
+    z-index: 360;
+    flex: none;
+}
+.universe-controls .universe-language-button {
+    min-width: clamp(74px, 5vw, 88px);
+    justify-content: center;
+    gap: 5px;
+    padding-inline: 7px;
+    border-color: #9fbbff70;
+    background: rgb(25 27 66 / 52%);
+}
+.universe-language-flag {
+    display: inline-grid;
+    place-items: center;
+    width: 1.35em;
+    height: 1em;
+    flex: none;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+    font-size: 1.02em;
+    line-height: 1;
+}
+.universe-language-code { letter-spacing: .04em; }
+.language-chevron { width: 12px; height: 12px; opacity: .8; transition: transform .18s ease; }
+.universe-language-picker.is-open .language-chevron { transform: rotate(180deg); }
+.universe-language-menu {
+    position: absolute;
+    z-index: 500;
+    top: calc(100% + 10px);
+    right: 0;
+    display: grid;
+    width: min(340px, calc(100vw - 16px));
+    max-height: min(70vh, 430px);
+    overflow-y: auto;
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid #9de8ff;
+    border-radius: 15px;
+    background: linear-gradient(145deg, rgb(20 24 61 / 97%), rgb(39 25 76 / 96%));
+    box-shadow: 0 0 10px #88dbff7a, 0 0 22px #9f70ff70, inset 0 0 16px #b5caff1f;
+    backdrop-filter: blur(18px);
+}
+.universe-language-menu[hidden] { display: none; }
+.universe-language-menu .universe-language-option {
+    display: grid;
+    grid-template-columns: 34px 62px minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 43px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #f3f6ff;
+    background: transparent;
+    text-align: start;
+    cursor: pointer;
+    font: 600 14px/1.35 "Montserrat", "Noto Sans Devanagari", "Noto Sans SC", "Noto Sans Arabic", sans-serif;
+}
+.universe-language-menu .universe-language-option-code { color: #a7dfff; font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+.universe-language-menu .universe-language-name { overflow-wrap: anywhere; }
+.universe-language-menu .universe-language-option:is(:hover, :focus-visible) {
+    outline: none;
+    border-color: #93e8ff;
+    background: rgb(119 105 190 / 34%);
+    box-shadow: 0 0 12px #a37aff72;
+}
+.universe-language-menu .universe-language-option.is-active {
+    border-color: #d5ff64;
+    color: #11150b;
+    background: linear-gradient(110deg, #eaff9b, #bff343);
+    box-shadow: 0 0 12px #d5ff64a1;
+}
+.universe-language-menu .universe-language-option.is-active .universe-language-option-code { color: #26320b; }
+
+html[lang="hi"] body,
+html[lang="hi"] button,
+html[lang="hi"] input,
+html[lang="hi"] textarea,
+html[lang="hi"] select { font-family: "Noto Sans Devanagari", "Montserrat", sans-serif; }
+html[lang="zh-CN"] body,
+html[lang="zh-CN"] button,
+html[lang="zh-CN"] input,
+html[lang="zh-CN"] textarea,
+html[lang="zh-CN"] select { font-family: "Noto Sans SC", "Montserrat", sans-serif; }
+html:lang(ar) body,
+html:lang(ar) button,
+html:lang(ar) input,
+html:lang(ar) textarea,
+html:lang(ar) select { font-family: "Noto Sans Arabic", "Montserrat", sans-serif; }
+/* Arabic changes text flow only. Keep page-level flex/grid composition and scenery LTR. */
+html:lang(ar) body { direction: ltr; }
+html:lang(ar) :is(h1,h2,h3,h4,h5,p,blockquote,figcaption,dt,dd,label,.universe-language-name,.account-status,.account-dialog__header,.account-profile__identity > div,.character-profile__text,.short-card__title,.short-card__views,.work-kit__country-name,.work-demographic__label) {
+    font-family: "Noto Sans Arabic", "Montserrat", sans-serif;
+    direction: rtl;
+    text-align: right;
+}
+html:lang(ar) :is(input[type="text"],input[type="search"],input[type="password"],textarea,select) { direction: rtl; text-align: right; }
+html:lang(ar) :is(input[type="email"], input[type="url"], input[type="tel"], a[href^="mailto:"]) { direction: ltr; text-align: left; }
+html:lang(ar) .universe-language-menu { right: auto; left: 0; }
+html:lang(ar) .universe-language-option { text-align: right; }
+html[lang="pt-BR"] body,
+html[lang="pt-BR"] button,
+html[lang="pt-BR"] input,
+html[lang="pt-BR"] textarea,
+html[lang="pt-BR"] select,
+html[lang="es-ES"] body,
+html[lang="es-ES"] button,
+html[lang="es-ES"] input,
+html[lang="es-ES"] textarea,
+html[lang="es-ES"] select,
+html[lang="es-MX"] body,
+html[lang="es-MX"] button,
+html[lang="es-MX"] input,
+html[lang="es-MX"] textarea,
+html[lang="es-MX"] select { font-family: "Montserrat", "Arial", sans-serif; }
+
+@media (max-width: 380px) {
+    .universe-language-menu { width: min(340px, calc(100vw - 16px)); }
+    .universe-controls .universe-language-button { min-width: 74px; gap: 3px; padding-inline: 5px; }
+    .universe-language-code { font-size: .76em; letter-spacing: 0; }
+}
+@media (max-width: 600px) {
+    .universe-language-menu {
+        position: fixed;
+        top: calc(env(safe-area-inset-top, 0px) + 72px);
+        right: max(8px, env(safe-area-inset-right, 0px));
+        left: auto;
+        width: min(340px, calc(100vw - 16px));
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .language-chevron { transition: none; }
+}

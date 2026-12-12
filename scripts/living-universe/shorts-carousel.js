@@ -12,7 +12,6 @@ shortsCatalog.then(entries => {
     const player = dialog.querySelector("video");
     const close = dialog.querySelector("[data-short-close]");
     const section = carousel.closest(".universe-recent");
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let cards = [];
     let positions = 0;
     let active = 0;
@@ -22,7 +21,7 @@ shortsCatalog.then(entries => {
     let touching = false;
 
     function motionEnabled() {
-        return document.body.dataset.motion === "on" && !reducedMotion.matches;
+        return document.body.dataset.motion === "on";
     }
 
     function scheduleAutoplay() {
@@ -80,9 +79,7 @@ shortsCatalog.then(entries => {
 
     function labelDots() {
         [...dots.children].forEach((dot, index) => {
-            const label = document.documentElement.lang === "ru"
-                ? `Позиция ${index + 1} из ${positions}`
-                : `Position ${index + 1} of ${positions}`;
+            const label = window.ChudogenI18n?.formatPosition(index + 1, positions) || `Position ${index + 1} of ${positions}`;
             dot.setAttribute("aria-label", label);
         });
     }
@@ -141,6 +138,7 @@ shortsCatalog.then(entries => {
         art.append(image);
         const views = document.createElement("span");
         views.className = "universe-cover__views";
+        views.dataset.shortViews = String(short.views);
         views.textContent = formatShortViews(short.views);
         button.append(art, title, views);
         button.addEventListener("click", () => openShort(short));
@@ -187,11 +185,14 @@ shortsCatalog.then(entries => {
         }, { passive: true });
     }
     document.addEventListener("visibilitychange", scheduleAutoplay);
-    reducedMotion.addEventListener("change", scheduleAutoplay);
     new MutationObserver(scheduleAutoplay).observe(document.body, { attributeFilter: ["data-motion"] });
 
     new ResizeObserver(refresh).observe(section);
     new MutationObserver(labelDots).observe(document.documentElement, { attributeFilter: ["lang"] });
+    document.addEventListener("chudogen:languagechange", () => {
+        labelDots();
+        for (const node of carousel.querySelectorAll("[data-short-views]")) node.textContent = formatShortViews(Number(node.dataset.shortViews));
+    });
 
     close.addEventListener("click", () => {
         stopVideo();

@@ -1,60 +1,63 @@
 const mediaKit = {
-    image: "images/media-kit.webp",
-    metrics: [
-        { label: "Views in the Last 30 Days", value: projectStats.views },
-        { label: "Unique Viewers", value: 780932, growth: 36.3 },
-        { label: "Followers", value: projectStats.followers },
-        { label: "Audience Ages 18–44", value: 81.8, percentage: true },
-    ],
-    countries: [
-        { label: "India", share: 41.6, icon: "india" },
-        { label: "United States", share: 8.0, icon: "united-states" },
-        { label: "Iran", share: 6.4, icon: "iran" },
-        { label: "Pakistan", share: 5.8, icon: "pakistan" },
-        { label: "Morocco", share: 4.9, icon: "morocco" },
-        { label: "Other countries", share: 33.3, icon: "globe" },
-    ],
+    image: "images/living-universe/media-kit/chudogen-lab-media-kit-cover.webp?v=20261212",
+    pdf: "assets/media-kit/chudogen-lab-media-kit.pdf",
+    countries: projectStats.audience.geography,
 };
 
 const kitDate = document.querySelector("#media-kit-updated");
 const kitPreview = document.querySelector("#media-kit-preview");
 const kitDownload = document.querySelector("#media-kit-download");
+const kitDownloadSecondary = document.querySelector("#media-kit-download-secondary");
+const kitPdfView = document.querySelector("#media-kit-pdf-view");
 const kitDialog = document.querySelector("#media-kit-dialog");
-const kitFull = document.querySelector("#media-kit-full");
+const kitPdfFrame = document.querySelector("#media-kit-pdf-frame");
 const kitViewport = document.querySelector("#media-kit-viewport");
-const kitZoom = document.querySelector("#media-kit-zoom");
-const kitZoomLevel = document.querySelector("#media-kit-zoom-level");
-
-const compactNumber = new Intl.NumberFormat("en-US");
-const percent = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const growthPercent = new Intl.NumberFormat("en-US", {
-    signDisplay: "exceptZero", minimumFractionDigits: 1, maximumFractionDigits: 1,
-});
 
 kitDate.dateTime = projectStats.updated;
-kitDate.textContent = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" })
-    .format(new Date(projectStats.updated));
-document.querySelector("#project-shorts").textContent = projectStats.animatedShorts;
-document.querySelector("#project-characters").textContent = compactNumber.format(projectStats.characters);
-kitPreview.src = mediaKit.image;
-kitDownload.href = mediaKit.image;
+function updateKitDate() {
+    kitDate.textContent = window.ChudogenI18n?.formatDate(projectStats.updated) || new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(projectStats.updated));
+}
+updateKitDate();
+document.addEventListener("chudogen:languagechange", updateKitDate);
 
-document.querySelector("#media-kit-metrics").append(...mediaKit.metrics.map(metric => {
-    const tile = document.createElement("div");
-    const label = document.createElement("dt");
-    const value = document.createElement("dd");
-    label.textContent = metric.label;
-    value.textContent = metric.percentage ? `${percent.format(metric.value)}%` : compactNumber.format(metric.value);
-    tile.append(label, value);
-
-    if (metric.growth !== undefined) {
-        const growth = document.createElement("span");
-        growth.className = "work-kit__growth";
-        growth.textContent = `(${growthPercent.format(metric.growth)}%)`;
-        value.append(" ", growth);
+const kitNumberTargets = [
+    ["#project-shorts", () => window.ChudogenI18n?.formatNumber(projectStats.animatedShorts) || String(projectStats.animatedShorts)],
+    ["#project-characters", () => window.ChudogenI18n?.formatNumber(projectStats.characters) || String(projectStats.characters)],
+    ["#work-total-views", () => window.ChudogenI18n?.formatNumber(projectStats.views) || String(projectStats.views)],
+    ["#work-followers", () => window.ChudogenI18n?.formatNumber(projectStats.followers) || String(projectStats.followers)],
+    ["#work-views-growth", () => window.ChudogenI18n?.formatPercent(projectStats.viewsGrowth, { signDisplay: "exceptZero" }) || `+${projectStats.viewsGrowth}%`],
+    ["#work-followers-growth", () => `${window.ChudogenI18n?.translate("Net change") || "Net change"} ${window.ChudogenI18n?.formatNumber(projectStats.netFollowerGrowth) || projectStats.netFollowerGrowth} · ${window.ChudogenI18n?.formatPercent(projectStats.followersGrowth, { signDisplay: "exceptZero" }) || `+${projectStats.followersGrowth}%`}`],
+    ["#work-audience-18-44", () => window.ChudogenI18n?.formatPercent(projectStats.audience.ages18to44) || `${projectStats.audience.ages18to44}%`],
+    ["#work-unique-viewers", () => window.ChudogenI18n?.formatNumber(projectStats.uniqueViewers) || String(projectStats.uniqueViewers)],
+    ["#work-unique-viewers-growth", () => window.ChudogenI18n?.formatPercent(projectStats.uniqueViewersGrowth, { signDisplay: "exceptZero" }) || `+${projectStats.uniqueViewersGrowth}%`],
+    ["#work-stats-period", () => window.ChudogenI18n?.translate(projectStats.period) || projectStats.period],
+];
+function renderKitNumbers() {
+    for (const [selector, value] of kitNumberTargets) {
+        const node = document.querySelector(selector);
+        if (node) node.textContent = value();
     }
-    return tile;
-}));
+    const formatPercent = value => window.ChudogenI18n?.formatPercent(value) || `${value}%`;
+    mediaKit.countries.forEach((country, index) => {
+        const value = document.querySelector(`#media-kit-countries li:nth-child(${index + 1}) span:nth-of-type(2)`);
+        if (value) value.textContent = formatPercent(country.share);
+    });
+    [
+        ["media-kit-age", projectStats.audience.age],
+        ["media-kit-gender", projectStats.audience.gender],
+        ["media-kit-languages", projectStats.audience.languages],
+    ].forEach(([id, entries]) => entries.forEach((entry, index) => {
+        const value = document.querySelector(`#${id} li:nth-child(${index + 1}) strong`);
+        if (value) value.textContent = formatPercent(entry.share);
+    }));
+}
+renderKitNumbers();
+document.addEventListener("chudogen:languagechange", renderKitNumbers);
+kitPreview.src = mediaKit.image;
+kitDownload.href = mediaKit.pdf;
+kitDownload.download = "Chudogen-Lab-Media-Kit.pdf";
+kitDownloadSecondary.href = mediaKit.pdf;
+kitPdfView.href = mediaKit.pdf;
 
 document.querySelector("#media-kit-countries").append(...mediaKit.countries.map(country => {
     const row = document.createElement("li");
@@ -70,7 +73,7 @@ document.querySelector("#media-kit-countries").append(...mediaKit.countries.map(
     icon.height = 20;
     if (country.icon !== "globe") icon.classList.add("work-kit__country-icon--flag");
     label.textContent = country.label;
-    value.textContent = `${percent.format(country.share)}%`;
+    value.textContent = window.ChudogenI18n?.formatPercent(country.share) || `${country.share}%`;
     track.className = "work-kit__track";
     track.setAttribute("aria-hidden", "true");
     fill.style.width = `${country.share}%`;
@@ -79,18 +82,31 @@ document.querySelector("#media-kit-countries").append(...mediaKit.countries.map(
     return row;
 }));
 
-function applyMediaKitZoom() {
-    const zoom = `${kitZoom.value}%`;
-    kitFull.style.width = zoom;
-    kitZoomLevel.value = zoom;
-    kitZoom.setAttribute("aria-valuetext", zoom);
+function renderAudienceBreakdown(targetId, entries) {
+    const list = document.querySelector(`#${targetId}`);
+    list.append(...entries.map(entry => {
+        const row = document.createElement("li");
+        const label = document.createElement("span");
+        const value = document.createElement("strong");
+        const track = document.createElement("span");
+        const fill = document.createElement("span");
+        label.textContent = entry.label;
+        value.textContent = window.ChudogenI18n?.formatPercent(entry.share) || `${entry.share}%`;
+        track.className = "work-demographic__track";
+        track.setAttribute("aria-hidden", "true");
+        fill.style.width = `${entry.share}%`;
+        track.append(fill);
+        row.append(label, value, track);
+        return row;
+    }));
 }
 
-kitZoom.addEventListener("input", applyMediaKitZoom);
+renderAudienceBreakdown("media-kit-age", projectStats.audience.age);
+renderAudienceBreakdown("media-kit-gender", projectStats.audience.gender);
+renderAudienceBreakdown("media-kit-languages", projectStats.audience.languages);
+
 document.querySelector("#media-kit-open").addEventListener("click", () => {
-    if (!kitFull.hasAttribute("src")) kitFull.src = mediaKit.image;
-    kitZoom.value = "100";
-    applyMediaKitZoom();
+    if (!kitPdfFrame.hasAttribute("src")) kitPdfFrame.src = mediaKit.pdf + "#view=FitH";
     kitDialog.showModal();
-    kitViewport.scrollTo(0, 0);
+    kitViewport.scrollTo({ top: 0, left: 0 });
 });

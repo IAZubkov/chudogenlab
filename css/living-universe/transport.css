@@ -40,7 +40,3 @@
     from { opacity: .34; }
     to { opacity: .73; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .universe-transport.is-running .universe-vehicle::before { animation: none; }
-}

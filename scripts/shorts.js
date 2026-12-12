@@ -74,6 +74,7 @@ function makeCard(short) {
     const cover = document.createElement("img");
     cover.className = "short-card__art short-card__image";
     cover.loading = "lazy";
+    cover.decoding = "async";
     cover.alt = "";
     cover.addEventListener("error", () => cover.remove(), { once: true });
     cover.src = short.cover;
@@ -102,6 +103,7 @@ function makeCard(short) {
     const meta = document.createElement("div");
     meta.className = "short-card__meta";
     const views = document.createElement("span");
+    views.dataset.shortViews = String(short.views);
     views.textContent = formatShortViews(short.views);
     const date = document.createElement("span");
     date.textContent = short.date || "";
@@ -147,6 +149,10 @@ function refreshFavorites() {
         updateHeart(heart, heart.closest(".short-card").dataset.shortId);
     }
 }
+
+document.addEventListener("chudogen:languagechange", () => {
+    for (const node of document.querySelectorAll("[data-short-views]")) node.textContent = formatShortViews(Number(node.dataset.shortViews));
+});
 
 window.addEventListener("storage", event => {
     if (event.key === favoritesKey || event.key === null) refreshFavorites();
