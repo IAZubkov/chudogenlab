@@ -1,4 +1,4 @@
-// Draft profiles. Each key matches the filename of the character's WebP portrait.
+// Profile keys correspond to the character portrait filenames.
 const characterProfiles = {
     "chudogen-referens": {
         name: "Chudogen",

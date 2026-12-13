@@ -1,4 +1,4 @@
-// Generated from shorts.json by scripts/add-short.js --sync-preview.
+// Preview data synchronized from shorts.json by scripts/add-short.js --sync-preview.
 window.localShortsCatalog = [
     {
         "id": "money-machine",

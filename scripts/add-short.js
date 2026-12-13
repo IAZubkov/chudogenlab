@@ -9,7 +9,7 @@ const previewPath = path.join(path.dirname(catalogPath), "shorts-preview.js");
 function writePreview(json) {
     const temporaryPath = `${previewPath}.tmp`;
     fs.writeFileSync(temporaryPath,
-        "// Generated from shorts.json by scripts/add-short.js --sync-preview.\n" +
+        "// Preview data synchronized from shorts.json by scripts/add-short.js --sync-preview.\n" +
         `window.localShortsCatalog = ${json.trimEnd()};\n`
     );
     fs.renameSync(temporaryPath, previewPath);
